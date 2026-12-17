@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Outlier Finder — Channel OS Dashboard</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --surface-2: #161f35;
+      --border: #23304f;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #111c36 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 24px 64px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle { color: var(--muted); font-size: 14px; margin: 0; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-value { font-size: 26px; font-weight: 700; margin-top: 6px; color: var(--accent); }
+    .stat-value.green { color: var(--green); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    input, select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    input { flex: 1; min-width: 240px; }
+    input:focus, select:focus { border-color: var(--accent); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+    .badge.hot { border-color: var(--amber); color: var(--amber); }
+    .duration {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .title {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .title:hover { color: var(--accent); }
+    .channel { font-size: 13px; color: var(--muted); }
+    .channel a { color: var(--muted); text-decoration: none; }
+    .channel a:hover { color: var(--text); text-decoration: underline; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .metric { background: var(--surface-2); border-radius: 8px; padding: 8px; text-align: center; }
+    .metric .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .metric .v { font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .query-tag { font-size: 11px; color: var(--accent); opacity: 0.9; }
+    .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>YouTube Outlier Finder <span style="color:var(--accent)">// Channel OS</span></h1>
+        <p class="subtitle">Generated 2026-12-16 22:37 &middot; Max Subs &le; 100.0K &middot; Min Views &ge; 5.0K &middot; Min Score &ge; 2.0x</p>
+      </div>
+      <div class="subtitle">0 &rarr; 10,000 Subs in 90 Days &middot; Ep. 1 Open-Source Tool</div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Outliers Found</div>
+        <div class="stat-value" id="stat-count">25</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Top Outlier Multiplier</div>
+        <div class="stat-value green">79.3x</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Median Outlier Score</div>
+        <div class="stat-value">7.5x</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Queries Scanned</div>
+        <div class="stat-value">6</div>
+      </div>
+    </div>
+
+    <div class="pills"><span class="pill">build in public AI app</span><span class="pill">vibe coding saas</span><span class="pill">claude code workflow</span><span class="pill">built an AI agent</span><span class="pill">local AI setup mac mini</span><span class="pill">indie hacker vlog 2026</span></div>
+
+    <div class="controls">
+      <input id="search" type="text" placeholder="Filter by title, channel, or query..." />
+      <select id="sort">
+        <option value="outlier_score">Sort by Outlier Score (Views / Median)</option>
+        <option value="views_to_subs">Sort by Views / Subs Ratio</option>
+        <option value="views">Sort by Total Views</option>
+        <option value="channel_subs">Sort by Smallest Channel First</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const DATA = [{"video_id": "A9EJLwTOt7w", "title": "Why Local AI on Mac Suddenly Works: 16GB, 64GB & 256GB Explained", "url": "https://www.youtube.com/watch?v=A9EJLwTOt7w", "thumbnail": "https://i.ytimg.com/vi/A9EJLwTOt7w/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCpCwSb5rrgxJr1SwH2Kq77g1BlCA", "views": 178359, "published_text": "4d ago", "duration_text": "26:01", "query": "local AI setup mac mini", "channel_name": "Leo Everyday Tech", "channel_url": "https://www.youtube.com/@LeoEverydayTech", "channel_subs": 6850, "channel_median_views": 2250, "channel_sample_size": 24, "outlier_score": 79.27, "views_to_subs": 26.04}, {"video_id": "pSZm_SBJPC4", "title": "Mac mini vs. Mac Studio for Local AI: Is the Studio Worth $800 More?", "url": "https://www.youtube.com/watch?v=pSZm_SBJPC4", "thumbnail": "https://i.ytimg.com/vi/pSZm_SBJPC4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCplLDRkVE-wh_pupwn3AaH-LkpQA", "views": 175662, "published_text": "3w ago", "duration_text": "12:21", "query": "local AI setup mac mini", "channel_name": "Leo Everyday Tech", "channel_url": "https://www.youtube.com/@LeoEverydayTech", "channel_subs": 6850, "channel_median_views": 2250, "channel_sample_size": 24, "outlier_score": 78.07, "views_to_subs": 25.64}, {"video_id": "ya6520zh4pQ", "title": "Vibe Coding is a Trap (What Senior Devs See That You Don't)", "url": "https://www.youtube.com/watch?v=ya6520zh4pQ", "thumbnail": "https://i.ytimg.com/vi/ya6520zh4pQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD9QS8V8QxwG2l6MMQANjvuaXFZig", "views": 523089, "published_text": "10mo ago", "duration_text": "6:02", "query": "vibe coding saas", "channel_name": "DevForge", "channel_url": "https://www.youtube.com/@devforgehq", "channel_subs": 14000, "channel_median_views": 6950, "channel_sample_size": 24, "outlier_score": 75.26, "views_to_subs": 37.36}, {"video_id": "M1l_d1_irRA", "title": "Mr. Indian Hacker Finally Talked on Call! \ud83d\ude31 Big Update After Controversy", "url": "https://www.youtube.com/watch?v=M1l_d1_irRA", "thumbnail": "https://i.ytimg.com/vi/M1l_d1_irRA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC2mF0szxzC7GocyxxBb1z_QISUzw", "views": 82139, "published_text": "10h ago", "duration_text": "2:53", "query": "indie hacker vlog 2026", "channel_name": "MR NAGOURI", "channel_url": "https://www.youtube.com/@Mr_Nagouri", "channel_subs": 1370, "channel_median_views": 2150, "channel_sample_size": 24, "outlier_score": 38.2, "views_to_subs": 59.96}, {"video_id": "KLRIjQHptxo", "title": "Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months", "url": "https://www.youtube.com/watch?v=KLRIjQHptxo", "thumbnail": "https://i.ytimg.com/vi/KLRIjQHptxo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCub3YjJMDJHYPdZ--F7aTCMWcwTw", "views": 457333, "published_text": "6d ago", "duration_text": "39:03", "query": "built an AI agent", "channel_name": "Jake Van Clief", "channel_url": "https://www.youtube.com/@JEVanClief", "channel_subs": 85700, "channel_median_views": 15000, "channel_sample_size": 24, "outlier_score": 30.49, "views_to_subs": 5.34}, {"video_id": "bTMPwUgLZf0", "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners", "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0", "thumbnail": "https://i.ytimg.com/vi/bTMPwUgLZf0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAPZVqveQzrIUjkl2z0RVITVJckow", "views": 1090166, "published_text": "1y ago", "duration_text": "34:20", "query": "built an AI agent", "channel_name": "Tech With Tim", "channel_url": "https://www.youtube.com/@TechWithTim", "channel_subs": null, "channel_median_views": 62500, "channel_sample_size": 24, "outlier_score": 17.44, "views_to_subs": null}, {"video_id": "fUxOSyJAx_g", "title": "My Mac Mini Replaced My $200 AI Subscription (Qwen 4, 0$)", "url": "https://www.youtube.com/watch?v=fUxOSyJAx_g", "thumbnail": "https://i.ytimg.com/vi/fUxOSyJAx_g/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCHeXlw_c7WNFr-YQpwaOaXf14sJw", "views": 136259, "published_text": "7d ago", "duration_text": "12:18", "query": "local AI setup mac mini", "channel_name": "Jad M.H  | AI Automation", "channel_url": "https://www.youtube.com/@JadM.H", "channel_subs": 35400, "channel_median_views": 9300, "channel_sample_size": 24, "outlier_score": 14.65, "views_to_subs": 3.85}, {"video_id": "GBvRH4CiZYA", "title": "The (Overdue) Collapse of Vibe Coding Startups", "url": "https://www.youtube.com/watch?v=GBvRH4CiZYA", "thumbnail": "https://i.ytimg.com/vi/GBvRH4CiZYA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA16rzBIOAcsR0bUpLKZEQPLd3bNw", "views": 200087, "published_text": "8d ago", "duration_text": "9:38", "query": "vibe coding saas", "channel_name": "BetterWay", "channel_url": "https://www.youtube.com/@Betterway-channel", "channel_subs": null, "channel_median_views": 18000, "channel_sample_size": 24, "outlier_score": 11.12, "views_to_subs": null}, {"video_id": "EdjyZmbOENY", "title": "I vibe-coded $300,000 in 9 months", "url": "https://www.youtube.com/watch?v=EdjyZmbOENY", "thumbnail": "https://i.ytimg.com/vi/EdjyZmbOENY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDmWK-0MzahiA8eyrTFzi7XospW8w", "views": 234908, "published_text": "3mo ago", "duration_text": "13:14", "query": "vibe coding saas", "channel_name": "Marc Lou", "channel_url": "https://www.youtube.com/@marc-lou", "channel_subs": null, "channel_median_views": 24000, "channel_sample_size": 24, "outlier_score": 9.79, "views_to_subs": null}, {"video_id": "WpQZlKiy3zo", "title": "His Claude Code Workflow Is Insane", "url": "https://www.youtube.com/watch?v=WpQZlKiy3zo", "thumbnail": "https://i.ytimg.com/vi/WpQZlKiy3zo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgixrujMBhjg6gQg4KgB&rs=AOn4CLDS9FyXFfl4odmw8gmOP25yS3E2Gg", "views": 126392, "published_text": "9mo ago", "duration_text": "22:29", "query": "claude code workflow", "channel_name": "John Kim", "channel_url": "https://www.youtube.com/@JohnKimLife", "channel_subs": null, "channel_median_views": 13500, "channel_sample_size": 24, "outlier_score": 9.36, "views_to_subs": null}, {"video_id": "CwHD6Fg-Mjs", "title": "I vibe coded a $20K/month mobile app in 14 days", "url": "https://www.youtube.com/watch?v=CwHD6Fg-Mjs", "thumbnail": "https://i.ytimg.com/vi/CwHD6Fg-Mjs/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLATuokh375DpDuj3CZY6ny17ik_ow", "views": 788528, "published_text": "1y ago", "duration_text": "13:26", "query": "vibe coding saas", "channel_name": "Starter Story", "channel_url": "https://www.youtube.com/@starterstory", "channel_subs": null, "channel_median_views": 86500, "channel_sample_size": 24, "outlier_score": 9.12, "views_to_subs": null}, {"video_id": "OIVZC4edQ48", "title": "Apple Just Made the Best Local AI Machine. Do Not Buy It Yet.", "url": "https://www.youtube.com/watch?v=OIVZC4edQ48", "thumbnail": "https://i.ytimg.com/vi/OIVZC4edQ48/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAT_w8t94EQymecgTwPZ0dvBEz9rg", "views": 303954, "published_text": "3mo ago", "duration_text": "12:01", "query": "local AI setup mac mini", "channel_name": "Manolo Remiddi", "channel_url": "https://www.youtube.com/@manolo.remiddi", "channel_subs": 40700, "channel_median_views": 35500, "channel_sample_size": 24, "outlier_score": 8.56, "views_to_subs": 7.47}, {"video_id": "6eBSHbLKuN0", "title": "Mastering Claude Code in 30 minutes", "url": "https://www.youtube.com/watch?v=6eBSHbLKuN0", "thumbnail": "https://i.ytimg.com/vi/6eBSHbLKuN0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiKr7rBBhjg6gQg4KgB&rs=AOn4CLCnKfbVr9CyBsw-Rv-shpC0pQTSJQ", "views": 1983724, "published_text": "Streamed 1y ago", "duration_text": "28:07", "query": "claude code workflow", "channel_name": "Anthropic", "channel_url": "https://www.youtube.com/@anthropic-ai", "channel_subs": null, "channel_median_views": 264000, "channel_sample_size": 24, "outlier_score": 7.51, "views_to_subs": null}, {"video_id": "y_IBa-s4bGk", "title": "How to Set Up a Headless Mac mini for AI Agents [2026 Guide]", "url": "https://www.youtube.com/watch?v=y_IBa-s4bGk", "thumbnail": "https://i.ytimg.com/vi/y_IBa-s4bGk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCz3FZHuceCQoAlH6mURNmv81mJqw", "views": 32275, "published_text": "7mo ago", "duration_text": "3:13", "query": "local AI setup mac mini", "channel_name": "Astropad", "channel_url": "https://www.youtube.com/@astropadco", "channel_subs": null, "channel_median_views": 4500, "channel_sample_size": 24, "outlier_score": 7.17, "views_to_subs": null}, {"video_id": "LAmjHW1P8V4", "title": "I Turned the Mac Mini M6 into a Private AI Hub", "url": "https://www.youtube.com/watch?v=LAmjHW1P8V4", "thumbnail": "https://i.ytimg.com/vi/LAmjHW1P8V4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDkGclQTTX3MPljaT-ovL1mUtSx3g", "views": 371789, "published_text": "2mo ago", "duration_text": "14:46", "query": "local AI setup mac mini", "channel_name": "Better Creating", "channel_url": "https://www.youtube.com/@BetterCreating", "channel_subs": null, "channel_median_views": 61000, "channel_sample_size": 24, "outlier_score": 6.09, "views_to_subs": null}, {"video_id": "MyRF01zzKvE", "title": "100 hours of Vibe Coding lessons in 20 minutes", "url": "https://www.youtube.com/watch?v=MyRF01zzKvE", "thumbnail": "https://i.ytimg.com/vi/MyRF01zzKvE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB_iaKmfHshsKx5sgEsREs2f8ZgQQ", "views": 130822, "published_text": "7mo ago", "duration_text": "23:55", "query": "vibe coding saas", "channel_name": "Mikey No Code", "channel_url": "https://www.youtube.com/@mikeynocode", "channel_subs": null, "channel_median_views": 27000, "channel_sample_size": 24, "outlier_score": 4.85, "views_to_subs": null}, {"video_id": "9imOOKYAvDM", "title": "Can A $899 Mac Mini Replace Your $200 AI Subscription?", "url": "https://www.youtube.com/watch?v=9imOOKYAvDM", "thumbnail": "https://i.ytimg.com/vi/9imOOKYAvDM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDqAqR2l_i8XyLkLcB5H2bD_Ci6QA", "views": 364164, "published_text": "1mo ago", "duration_text": "15:27", "query": "local AI setup mac mini", "channel_name": "Sharbel A.", "channel_url": "https://www.youtube.com/@sharbelxyz", "channel_subs": 71100, "channel_median_views": 82500, "channel_sample_size": 24, "outlier_score": 4.41, "views_to_subs": 5.12}, {"video_id": "D1qHk3uhhrQ", "title": "\u0938\u092d\u0940 Bank \u0916\u0924\u0930\u0947 \u092e\u0947\u0902 | AI Cyber Attack \u0928\u0947 \u0939\u093e\u0932\u0924 \u092c\u093f\u0917\u093e\u0921\u093c\u0947 | Mutual Fund \u0924\u0915 safe \u0928\u0939\u0940\u0902 | SAGAR SINHA", "url": "https://www.youtube.com/watch?v=D1qHk3uhhrQ", "thumbnail": "https://i.ytimg.com/vi/D1qHk3uhhrQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBxrLIfan_KVLeFTsNi4fuJ4HNt7g", "views": 1746157, "published_text": "2d ago", "duration_text": "1:02:44", "query": "indie hacker vlog 2026", "channel_name": "Sagar Sinha ", "channel_url": "https://www.youtube.com/@coachsagarsinha", "channel_subs": null, "channel_median_views": 398000, "channel_sample_size": 24, "outlier_score": 4.39, "views_to_subs": null}, {"video_id": "uogzSxOw4LU", "title": "The Ultimate Claude Code Guide | MCP, Skills & More", "url": "https://www.youtube.com/watch?v=uogzSxOw4LU", "thumbnail": "https://i.ytimg.com/vi/uogzSxOw4LU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjLxsPOBhjg6gQg4KgB&rs=AOn4CLDquxuiUB-bEhpI-udKpXLGUZ9xWg", "views": 272649, "published_text": "8mo ago", "duration_text": "37:41", "query": "claude code workflow", "channel_name": "Tech With Tim", "channel_url": "https://www.youtube.com/@TechWithTim", "channel_subs": null, "channel_median_views": 62500, "channel_sample_size": 24, "outlier_score": 4.36, "views_to_subs": null}, {"video_id": "Bm84BAtOfQw", "title": "You\u2019re Not Behind (Yet): How to Build Your First AI Agent (Full Guide)", "url": "https://www.youtube.com/watch?v=Bm84BAtOfQw", "thumbnail": "https://i.ytimg.com/vi/Bm84BAtOfQw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAfhCXkP1gL8MUYz-3JfbnolFr9ng", "views": 1097465, "published_text": "5mo ago", "duration_text": "22:25", "query": "built an AI agent", "channel_name": "Dan Martell", "channel_url": "https://www.youtube.com/@danmartell", "channel_subs": null, "channel_median_views": 294500, "channel_sample_size": 24, "outlier_score": 3.73, "views_to_subs": null}, {"video_id": "KokwuPBmP44", "title": "The ONLY Vibe Coding Tutorial Beginners Need in 2026", "url": "https://www.youtube.com/watch?v=KokwuPBmP44", "thumbnail": "https://i.ytimg.com/vi/KokwuPBmP44/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAp2i_Ma3om_uIskASWVbsqEDxDiw", "views": 84417, "published_text": "1mo ago", "duration_text": "16:17", "query": "vibe coding saas", "channel_name": "Mikey No Code", "channel_url": "https://www.youtube.com/@mikeynocode", "channel_subs": null, "channel_median_views": 27000, "channel_sample_size": 24, "outlier_score": 3.13, "views_to_subs": null}, {"video_id": "fwHWGV5EKGg", "title": "How to Start Vibe Coding as a Complete Beginner in 2026", "url": "https://www.youtube.com/watch?v=fwHWGV5EKGg", "thumbnail": "https://i.ytimg.com/vi/fwHWGV5EKGg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLASmQOWiO_zU3cf6ZMC3fnuVeP2Mg", "views": 67723, "published_text": "3w ago", "duration_text": "23:23", "query": "vibe coding saas", "channel_name": "Mikey No Code", "channel_url": "https://www.youtube.com/@mikeynocode", "channel_subs": null, "channel_median_views": 27000, "channel_sample_size": 24, "outlier_score": 2.51, "views_to_subs": null}, {"video_id": "SJywU4UQryQ", "title": "How to Build an AI Agent for Every Part of Your Life", "url": "https://www.youtube.com/watch?v=SJywU4UQryQ", "thumbnail": "https://i.ytimg.com/vi/SJywU4UQryQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAiCZB2erbqpHJzEFujacdoScOrrg", "views": 701820, "published_text": "1mo ago", "duration_text": "27:51", "query": "built an AI agent", "channel_name": "Dan Martell", "channel_url": "https://www.youtube.com/@danmartell", "channel_subs": null, "channel_median_views": 294500, "channel_sample_size": 24, "outlier_score": 2.38, "views_to_subs": null}, {"video_id": "Xnp8ivla8x0", "title": "Why my indie hacking dreams are dying", "url": "https://www.youtube.com/watch?v=Xnp8ivla8x0", "thumbnail": "https://i.ytimg.com/vi/Xnp8ivla8x0/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhCIGUoRjAP&rs=AOn4CLDdMTyW3Jj54BDgP8UElLK8lm8U6A", "views": 35436, "published_text": "1y ago", "duration_text": "9:12", "query": "indie hacker vlog 2026", "channel_name": "Web Dev Cody", "channel_url": "https://www.youtube.com/@WebDevCody", "channel_subs": null, "channel_median_views": 15500, "channel_sample_size": 24, "outlier_score": 2.29, "views_to_subs": null}, {"video_id": "UyoVmQLekBc", "title": "How I Built an AI Agent in 14 minutes as A Beginner (2026)", "url": "https://www.youtube.com/watch?v=UyoVmQLekBc", "thumbnail": "https://i.ytimg.com/vi/UyoVmQLekBc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBK6QFUuwOyKPv5Z_Tk2hCPJZmVOQ", "views": 54685, "published_text": "4mo ago", "duration_text": "18:02", "query": "built an AI agent", "channel_name": "Mikey No Code", "channel_url": "https://www.youtube.com/@mikeynocode", "channel_subs": null, "channel_median_views": 27000, "channel_sample_size": 24, "outlier_score": 2.03, "views_to_subs": null}];
+    const grid = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const sortEl = document.getElementById("sort");
+    const statCount = document.getElementById("stat-count");
+
+    function fmt(n) {
+      if (n === null || n === undefined) return "N/A";
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
+      return String(n);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const sortKey = sortEl.value;
+      let items = DATA.filter(d =>
+        !q ||
+        d.title.toLowerCase().includes(q) ||
+        d.channel_name.toLowerCase().includes(q) ||
+        d.query.toLowerCase().includes(q)
+      );
+
+      items.sort((a, b) => {
+        if (sortKey === "channel_subs") {
+          return (a.channel_subs ?? 1e12) - (b.channel_subs ?? 1e12);
+        }
+        return (b[sortKey] ?? -1) - (a[sortKey] ?? -1);
+      });
+
+      statCount.textContent = items.length;
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty">No matching outlier videos found.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(d => {
+        const hot = d.outlier_score >= 8 ? "hot" : "";
+        const vts = d.views_to_subs !== null ? d.views_to_subs.toFixed(1) + "x" : "N/A";
+        return `
+          <article class="card">
+            <a class="thumb-wrap" href="${esc(d.url)}" target="_blank" rel="noopener">
+              <img src="${esc(d.thumbnail)}" alt="${esc(d.title)}" loading="lazy" />
+              <span class="badge ${hot}">${d.outlier_score.toFixed(1)}x OUTLIER</span>
+              <span class="duration">${esc(d.duration_text)}</span>
+            </a>
+            <div class="card-body">
+              <div class="query-tag"># ${esc(d.query)} &middot; ${esc(d.published_text)}</div>
+              <a class="title" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>
+              <div class="channel">
+                <a href="${esc(d.channel_url)}" target="_blank" rel="noopener">${esc(d.channel_name)}</a>
+                &middot; ${fmt(d.channel_subs)} subs
+              </div>
+              <div class="metrics">
+                <div class="metric"><div class="k">Views</div><div class="v">${fmt(d.views)}</div></div>
+                <div class="metric"><div class="k">Ch. Median</div><div class="v">${fmt(d.channel_median_views)}</div></div>
+                <div class="metric"><div class="k">Views/Subs</div><div class="v">${vts}</div></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    searchEl.addEventListener("input", render);
+    sortEl.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
