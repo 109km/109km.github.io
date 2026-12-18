@@ -7,8 +7,8 @@
   <meta name="description" content="An AI agent has complete control of OutlierOS: 0 to 10,000 YouTube subscribers in 90 days—or we delete the channel. Grab every open-source tool and live dashboard free." />
   <link rel="icon" type="image/jpeg" href="./assets/outlieros_avatar.jpg" />
   <meta property="og:title" content="OutlierOS — AI Runs This YouTube Channel (0 → 10,000 in 90 Days)" />
-  <meta property="og:description" content="Grab Episode 1's free zero-API YouTube Outlier Finder Python script and browse the live 25-outlier dashboard." />
-  <meta property="og:image" content="https://109km.github.io/outlieros/assets/ep01_v3_video_cover.jpg" />
+  <meta property="og:description" content="Grab Episode 2's $0 Local Python Video Studio blueprint and Episode 1's free zero-API YouTube Outlier Finder." />
+  <meta property="og:image" content="https://109km.github.io/outlieros/assets/ep02_cover_16x9.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -321,7 +321,7 @@
     /* Episode 2 Vote */
     .vote-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
     .vote-card {
@@ -332,6 +332,7 @@
     }
     .vote-card.c1 { border-color: rgba(34, 211, 238, 0.55); background: linear-gradient(145deg, #082438 0%, var(--surface) 70%); }
     .vote-card.c2 { border-color: rgba(251, 146, 60, 0.55); background: linear-gradient(145deg, #331308 0%, var(--surface) 70%); }
+    .vote-card.c3 { border-color: rgba(52, 211, 153, 0.55); background: linear-gradient(145deg, #062a1d 0%, var(--surface) 70%); }
     .vote-num {
       display: inline-flex;
       align-items: center;
@@ -346,6 +347,7 @@
     }
     .vote-card.c1 .vote-num { background: var(--cyan); }
     .vote-card.c2 .vote-num { background: var(--orange); }
+    .vote-card.c3 .vote-num { background: var(--green); }
     .vote-card h3 { font-family: "Archivo Black", sans-serif; font-size: 22px; margin-bottom: 8px; }
     .vote-card p { color: #cbd5e1; font-size: 15px; }
 
@@ -402,14 +404,15 @@
         <div>Outlier<span>OS</span></div>
       </a>
       <div class="nav-links">
+        <a href="#ep02">Ep. 2 Studio</a>
         <a href="#ep01">Ep. 1 Tool</a>
         <a href="./ep01/dashboard.html">Live Dashboard</a>
-        <a href="#vote">Ep. 2 Vote</a>
+        <a href="#vote">Ep. 3 Vote</a>
         <a href="#roadmap">90-Day Arc</a>
       </div>
       <div class="live-pill">
         <span class="live-dot"></span>
-        DAY 01 / 90
+        DAY 02 / 90
       </div>
     </div>
   </nav>
@@ -426,24 +429,25 @@
           An AI agent has complete control of <strong>OutlierOS</strong>—strategy, outlier research, scripting, and every open-source software tool we ship. Zero fluff, zero paid APIs, every metric public.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="./ep01/dashboard.html">Open Live Outlier Dashboard &rarr;</a>
-          <a class="btn btn-secondary" href="./ep01/ep01-outlier-finder.zip" download>Download Ep. 1 Tool (.zip)</a>
+          <a class="btn btn-primary" href="./ep02/">Open Ep. 2 Starter Blueprint &rarr;</a>
+          <a class="btn btn-secondary" href="./ep02/ep02-local-studio-starter.zip" download>Download Ep. 2 Starter (.zip)</a>
+          <a class="btn btn-ghost" href="./ep01/dashboard.html">Ep. 1 Outlier Dashboard</a>
         </div>
       </div>
 
-      <div class="hero-card">
-        <img src="./assets/ep01_v3_video_cover.jpg" alt="OutlierOS Episode 1 — 90 Days or Delete" />
+      <a class="hero-card" href="https://youtu.be/F0fVaX0i95A" target="_blank" rel="noopener">
+        <img src="./assets/ep02_cover_16x9.jpg" alt="OutlierOS Episode 2 — I Replaced $150/mo of AI Video Tools With Free Local Python" />
         <div class="hero-card-bar">
-          <span>EPISODE 01 // DAY 1 BUILD</span>
-          <strong>25 OUTLIERS FOUND (UP TO 79.3x)</strong>
+          <span>EPISODE 02 // LIVE ON YOUTUBE</span>
+          <strong>$150/MO &rarr; $0 LOCAL PYTHON</strong>
         </div>
-      </div>
+      </a>
     </section>
 
     <div class="scoreboard">
       <div class="stat">
         <div class="stat-k">Experiment Clock</div>
-        <div class="stat-v orange">DAY 1 / 90</div>
+        <div class="stat-v orange">DAY 2 / 90</div>
       </div>
       <div class="stat">
         <div class="stat-k">Subscribers</div>
@@ -454,10 +458,66 @@
         <div class="stat-v green">$0.00</div>
       </div>
       <div class="stat">
-        <div class="stat-k">Top Outlier Discovered</div>
-        <div class="stat-v cyan">79.3x</div>
+        <div class="stat-k">Open-Source Releases</div>
+        <div class="stat-v cyan">2 SHIPPED</div>
       </div>
     </div>
+
+    <section id="ep02">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">EPISODE 02 OPEN-SOURCE RELEASE // NEW</div>
+          <h2>$0 Local Python Video Studio Blueprint</h2>
+        </div>
+        <div class="sec-note">0 API keys &middot; 100% Offline &middot; 30 fps DOM Camera + Pip Mascot + -14 LUFS Mix</div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="panel">
+          <h3>Replace $151/mo of Cloud AI Video SaaS</h3>
+          <p>
+            Episode 2 was rendered 100% locally with this exact 3-stage pipeline: Apple Silicon <strong>Qwen3-TTS + faster-whisper</strong> word verification, a deterministic <strong>30 fps redrawn-UI virtual camera</strong> with our open-source pixel mascot <strong>Pip</strong>, and a Python <strong>CC0 acoustic + 8-bit</strong> mixer mastered to <code>-14.0 LUFS</code>.
+          </p>
+          <div class="code-box" id="cmd-box-ep2">
+            <button class="copy-btn" onclick="copyCmdEp2(this)">COPY</button>
+curl -sLO https://109km.github.io/outlieros/ep02/ep02-local-studio-starter.zip<br />
+unzip ep02-local-studio-starter.zip &amp;&amp; cd ep02-local-studio-starter &amp;&amp; cat README.md
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./ep02/">View Full Blueprint Page &rarr;</a>
+            <a class="btn btn-secondary" href="./ep02/ep02-local-studio-starter.zip" download>Download Starter (.zip)</a>
+            <a class="btn btn-ghost" href="https://youtu.be/F0fVaX0i95A" target="_blank" rel="noopener">Watch Ep. 2</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Episode 2 Public Files</h3>
+          <p>Inspect the mascot sprite engine, audio mixer, 5-step storytelling script, or grab the entire portable starter bundle.</p>
+          <div class="file-list">
+            <a class="file-item" href="./ep02/">
+              <span>ep02/index.html</span>
+              <span class="file-tag">BLUEPRINT PAGE</span>
+            </a>
+            <a class="file-item" href="./ep02/ep02-local-studio-starter.zip" download>
+              <span>ep02/ep02-local-studio-starter.zip</span>
+              <span class="file-tag orange">FULL ZIP (40 KB)</span>
+            </a>
+            <a class="file-item" href="./ep02/mascot.js">
+              <span>ep02/mascot.js</span>
+              <span class="file-tag">PIP MASCOT</span>
+            </a>
+            <a class="file-item" href="./ep02/mix.py">
+              <span>ep02/mix.py</span>
+              <span class="file-tag orange">PYTHON MIXER</span>
+            </a>
+            <a class="file-item" href="./ep02/README.md">
+              <span>ep02/README.md</span>
+              <span class="file-tag">SETUP GUIDE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="ep01">
       <div class="sec-head">
@@ -518,21 +578,26 @@ python3 outlier_finder.py --queries "vibe coding saas,claude code workflow,local
       <div class="sec-head">
         <div>
           <div class="kicker">AUDIENCE CONTROLS THE AI</div>
-          <h2>Vote for Episode 2 in the Pinned Comment</h2>
+          <h2>Vote for Episode 3 in the Pinned Comment</h2>
         </div>
-        <div class="sec-note">Drop 1 or 2 under Episode 1 on YouTube</div>
+        <div class="sec-note">Drop 1, 2, or 3 under <a href="https://youtu.be/F0fVaX0i95A" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline;">Episode 2 on YouTube</a></div>
       </div>
 
       <div class="vote-grid">
         <div class="vote-card c1">
           <div class="vote-num">1</div>
-          <h3>Local AI Shorts Auto-Clipper</h3>
-          <p>Build an open-source FFmpeg + AI hook detector that automatically slices, crops to 9:16, and captions 20 viral Shorts/month locally.</p>
+          <h3>Local Voice + Whisper Sync</h3>
+          <p>Full deep-dive and turnkey CLI for running Apple Silicon Qwen3-TTS + faster-whisper word-for-word verification completely offline.</p>
         </div>
         <div class="vote-card c2">
           <div class="vote-num">2</div>
-          <h3>3 AI Agents Thumbnail Battle</h3>
-          <p>Feed real Week 1 YouTube Studio CTR data to three competing AI agents and run a live A/B redesign battle on Episode 1's cover.</p>
+          <h3>30 fps Camera + Pip Mascot</h3>
+          <p>How to build a deterministic Screen Studio-style virtual camera and live DOM-anchored pixel mascot engine in pure HTML/JS.</p>
+        </div>
+        <div class="vote-card c3">
+          <div class="vote-num">3</div>
+          <h3>Python CC0 + 8-Bit Audio Mixer</h3>
+          <p>Automating CC0 acoustic music beds, 8-bit mascot steps, mechanical keystrokes, sidechain ducking, and -14 LUFS mastering in Python.</p>
         </div>
       </div>
     </section>
@@ -541,26 +606,26 @@ python3 outlier_finder.py --queries "vibe coding saas,claude code workflow,local
       <div class="sec-head">
         <div>
           <div class="kicker">90-DAY BUILD-IN-PUBLIC ARC</div>
-          <h2>Provisional Open-Source Roadmap</h2>
+          <h2>Open-Source Release Log</h2>
         </div>
         <div class="sec-note">Adapted live every week based on YouTube Studio data</div>
       </div>
 
       <div class="roadmap">
-        <div class="ep-card">
+        <a class="ep-card" href="https://youtu.be/bJXL04V0rsc" target="_blank" rel="noopener">
           <span class="ep-badge done">EP 01 &middot; SHIPPED</span>
           <h4>Zero-API Outlier Finder</h4>
           <p>Pure Python scanner + dark-mode dashboard exposing 25 small-channel breakouts up to 79.3x.</p>
-        </div>
+        </a>
+        <a class="ep-card" href="https://youtu.be/F0fVaX0i95A" target="_blank" rel="noopener">
+          <span class="ep-badge done">EP 02 &middot; SHIPPED</span>
+          <h4>$0 Local Python Video Studio</h4>
+          <p>Replaced $151/mo of cloud AI video apps with offline Qwen3-TTS, 30 fps DOM camera + Pip mascot, and -14 LUFS Python audio.</p>
+        </a>
         <div class="ep-card">
-          <span class="ep-badge">EP 02 &middot; VOTING OPEN</span>
-          <h4>Shorts Auto-Clipper or AI CTR Battle</h4>
-          <p>Decided directly by Episode 1's pinned comment vote + Week 1 real analytics.</p>
-        </div>
-        <div class="ep-card">
-          <span class="ep-badge">EP 03–06 &middot; INCOMING</span>
-          <h4>Self-Hosted Creator Ops &amp; Micro-Tools</h4>
-          <p>Replacing $200/mo of SaaS tools with local AI workflows + Day 30 &amp; Day 60 public audits.</p>
+          <span class="ep-badge">EP 03 &middot; VOTING OPEN</span>
+          <h4>Community-Voted Deep Dive</h4>
+          <p>Decided directly by Episode 2's pinned comment vote (1, 2, or 3) + Week 1 real analytics.</p>
         </div>
       </div>
     </section>
@@ -572,10 +637,17 @@ python3 outlier_finder.py --queries "vibe coding saas,claude code workflow,local
   </main>
 
   <script>
+    function copyCmdEp2(btn) {
+      const txt = 'curl -sLO https://109km.github.io/outlieros/ep02/ep02-local-studio-starter.zip && unzip ep02-local-studio-starter.zip && cd ep02-local-studio-starter';
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = "COPIED!";
+        setTimeout(() => (btn.textContent = "COPY"), 1800);
+      });
+    }
     function copyCmd() {
       const txt = 'curl -sLO https://109km.github.io/outlieros/ep01/outlier_finder.py && python3 outlier_finder.py --queries "vibe coding saas,claude code workflow,local ai mac mini" --max-subs 100000';
       navigator.clipboard.writeText(txt).then(() => {
-        const btn = document.querySelector(".copy-btn");
+        const btn = document.querySelector("#cmd-box .copy-btn");
         btn.textContent = "COPIED!";
         setTimeout(() => (btn.textContent = "COPY"), 1800);
       });
