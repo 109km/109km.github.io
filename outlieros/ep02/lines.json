@@ -1,0 +1,102 @@
+[
+  {
+    "id": "v01",
+    "en": "Most faceless YouTube creators pay over 150 dollars every month for four cloud AI apps."
+  },
+  {
+    "id": "v02",
+    "en": "Voice credits, video generators, auto captions, and stock music—all billed on autopilot."
+  },
+  {
+    "id": "v03",
+    "en": "Then, right in the middle of your export, you hit this wall: error 429, quota exceeded."
+  },
+  {
+    "id": "v04",
+    "en": "So we pulled the plug on all four—and built a free local Python studio instead."
+  },
+  {
+    "id": "v05",
+    "en": "Zero API keys, zero cloud bills, and no human on camera."
+  },
+  {
+    "id": "v06",
+    "en": "But there is a catch that nobody talks about."
+  },
+  {
+    "id": "v07",
+    "en": "Most free Python video scripts look like stiff, lifeless PowerPoint slides."
+  },
+  {
+    "id": "v08",
+    "en": "We learned that the hard way on Day 1 of our 90-day challenge to hit ten thousand subscribers."
+  },
+  {
+    "id": "v09",
+    "en": "Our very first test cut was flat, slow, and boring—and the channel only got 7 views."
+  },
+  {
+    "id": "v10",
+    "en": "Because if free software cannot hold attention better than paid tools, zero dollars is still worthless."
+  },
+  {
+    "id": "v11",
+    "en": "Therefore, our AI agent rebuilt the entire studio from scratch in three local stages."
+  },
+  {
+    "id": "v12",
+    "en": "Stage one: local neural voice on Apple Silicon, verified word for word with Whisper."
+  },
+  {
+    "id": "v13",
+    "en": "If a single syllable drifts or glitches, the script flags it before a single frame renders."
+  },
+  {
+    "id": "v14",
+    "en": "Stage two: real interfaces redrawn in crisp code, filmed by a 30-frame-per-second virtual camera."
+  },
+  {
+    "id": "v15",
+    "en": "No blurry AI fingers, no cloud render queues—just sharp pixels, whip pans, and an agent that lives inside the screen."
+  },
+  {
+    "id": "v16",
+    "en": "Stage three: Python mixes acoustic music, 8-bit mascot steps, and mechanical keystrokes to broadcast loudness."
+  },
+  {
+    "id": "v17",
+    "en": "Sounds great on paper—but does it actually survive without the cloud?"
+  },
+  {
+    "id": "v18",
+    "en": "Let's race them side by side: paid cloud workflow on the left, our local Python studio on the right."
+  },
+  {
+    "id": "v19",
+    "en": "Now watch what happens when we flip Wi-Fi completely off."
+  },
+  {
+    "id": "v20",
+    "en": "On the left, the cloud export stalls right back into that same red paywall."
+  },
+  {
+    "id": "v21",
+    "en": "On the right, local Python never blinks—finishing a clean 1080p master at zero dollars."
+  },
+  {
+    "id": "v22",
+    "en": "Now pull back, because here is the real proof."
+  },
+  {
+    "id": "v23",
+    "en": "This entire video—the voice, the pixel mascot, the camera moves, and the sound mix—was rendered locally by that exact pipeline."
+  },
+  {
+    "id": "v24",
+    "en": "You can grab the free starter blueprint on our Outlier OS hub, linked right below."
+  },
+  {
+    "id": "v25",
+    "en": "You do not need 150 dollars a month in AI subscriptions to look like a studio—you just need one repeatable local pipeline that never hits a paywall."
+  }
+]
