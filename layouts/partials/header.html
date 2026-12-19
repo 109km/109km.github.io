@@ -1,0 +1,13 @@
+{{- $isPosts := or (eq .Section "posts") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand-wordmark" href="{{ "/" | relURL }}">
+      {{ or .Site.Params.headTitle "109km" }}<span class="brand-dot" aria-hidden="true"></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Projects</a>
+      <a href="{{ "/posts/" | relURL }}"{{ if $isPosts }} aria-current="page"{{ end }}>Posts</a>
+      <a href="https://github.com/109km" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>

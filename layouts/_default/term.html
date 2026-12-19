@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $posts := where .Pages "Type" "in" site.Params.mainSections -}}
+  {{- $categories := site.Taxonomies.categories.ByCount -}}
+  {{- $currentTerm := lower .Data.Term -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">{{ .Title }}</h1>
+        <p class="masthead-summary">
+          {{ len $posts }} {{ if eq (len $posts) 1 }}post{{ else }}posts{{ end }} filed under {{ .Title }} in the standalone writing archive.
+        </p>
+      </div>
+    </section>
+
+    <section class="archive-section" aria-label="Category posts">
+      <div class="container">
+        <div class="filter-toolbar filter-toolbar--stacked">
+          <nav class="segmented-control" aria-label="Browse categories">
+            <a class="filter-tab" href="{{ "/posts/" | relURL }}">
+              All <span class="filter-tab-count">{{ len (where site.RegularPages "Type" "in" site.Params.mainSections) }}</span>
+            </a>
+            {{- range $categories -}}
+            {{- $label := or .Page.Title .Name -}}
+            <a
+              class="filter-tab{{ if eq (lower .Name) $currentTerm }} is-active{{ end }}"
+              href="{{ .Page.RelPermalink }}"
+              {{ if eq (lower .Name) $currentTerm }}aria-current="page"{{ end }}
+            >
+              {{ $label }} <span class="filter-tab-count">{{ .Count }}</span>
+            </a>
+            {{- end -}}
+          </nav>
+          <p class="filter-status">
+            <a class="text-cta" href="{{ "/categories/" | relURL }}">All categories &rarr;</a>
+          </p>
+        </div>
+
+        <div id="posts-archive">
+          {{- range $posts.GroupByDate "2006" -}}
+          <section class="year-group">
+            <h2 class="year-heading">{{ .Key }}</h2>
+            <ul class="archive-list">
+              {{- range .Pages -}}
+              <li class="archive-row">
+                <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">
+                  {{ .Date.Format "Jan 02" }}
+                </time>
+                <a class="archive-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <div class="archive-cats">
+                  {{- range .Params.categories -}}
+                  {{- $termPage := site.GetPage (printf "/categories/%s" (urlize .)) -}}
+                  <a
+                    class="archive-cat-link"
+                    href="{{ if $termPage }}{{ $termPage.RelPermalink }}{{ else }}{{ printf "/categories/%s/" (urlize .) | relURL }}{{ end }}"
+                  >
+                    {{ . }}
+                  </a>
+                  {{- end -}}
+                </div>
+              </li>
+              {{- end -}}
+            </ul>
+          </section>
+          {{- end -}}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

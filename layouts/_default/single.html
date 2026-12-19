@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  <main class="article-shell">
+    <article class="container-reading" id="article">
+      <a class="article-back" href="{{ "/posts/" | relURL }}">&larr; All posts</a>
+
+      <header class="article-header">
+        <h1 class="article-title">{{ .Title }}</h1>
+        {{- if in site.Params.mainSections .Type -}}
+        <div class="article-meta">
+          {{- if .Date -}}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+          {{- end -}}
+          {{- if .Site.Author.name -}}
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span>{{ .Site.Author.name }}</span>
+          {{- end -}}
+          {{- with .Params.categories -}}
+          <span class="meta-sep" aria-hidden="true">/</span>
+          {{- range $i, $cat := . -}}
+          {{- if gt $i 0 }}, {{ end -}}
+          {{- $termPage := site.GetPage (printf "/categories/%s" (urlize $cat)) -}}
+          <a href="{{ if $termPage }}{{ $termPage.RelPermalink }}{{ else }}{{ printf "/categories/%s/" (urlize $cat) | relURL }}{{ end }}">{{ $cat }}</a>
+          {{- end -}}
+          {{- end -}}
+        </div>
+        {{- end -}}
+      </header>
+
+      <div class="article-prose">
+        {{ .Content }}
+      </div>
+
+      {{- if in site.Params.mainSections .Type -}}
+      {{ partial "related.html" . }}
+      {{- end -}}
+    </article>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+  {{- if .Site.Params.extraBody -}}
+  {{ .Site.Params.extraBody | safeHTML }}
+  {{- end -}}
+</body>
+</html>

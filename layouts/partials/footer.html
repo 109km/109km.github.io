@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>{{ or .Site.Params.headTitle "109km" }} · {{ .Site.Params.description }}</span>
+    <div class="footer-links">
+      <a href="{{ "/" | relURL }}">Projects</a>
+      <a href="{{ "/posts/" | relURL }}">Posts</a>
+      <a href="{{ "/categories/" | relURL }}">Categories</a>
+      <a href="{{ "/index.xml" | relURL }}">RSS</a>
+      <a href="https://github.com/109km" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>

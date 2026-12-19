@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $terms := .Data.Terms.ByCount -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">{{ .Title }}</h1>
+        <p class="masthead-summary">
+          Browse every topic across the standalone posts archive, ordered by number of articles.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Category directory">
+      <div class="categories-grid">
+        {{- range $terms -}}
+        {{- $label := or .Page.Title .Name -}}
+        {{- $latest := index .Pages 0 -}}
+        <article class="category-directory-item">
+          <div class="category-directory-head">
+            <h2 class="category-directory-name">
+              <a href="{{ .Page.RelPermalink }}">{{ $label }}</a>
+            </h2>
+            <span class="category-directory-count">
+              {{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}
+            </span>
+          </div>
+          {{- with $latest -}}
+          <p class="category-directory-latest">
+            Latest: {{ .Title }} ({{ .Date.Format "Jan 2006" }})
+          </p>
+          {{- end -}}
+        </article>
+        {{- end -}}
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>
