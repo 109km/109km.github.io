@@ -7,8 +7,8 @@
   <meta name="description" content="An AI agent has complete control of OutlierOS: 0 to 10,000 YouTube subscribers in 90 days—or we delete the channel. Grab every open-source tool and live dashboard free." />
   <link rel="icon" type="image/jpeg" href="./assets/outlieros_avatar.jpg" />
   <meta property="og:title" content="OutlierOS — AI Runs This YouTube Channel (0 → 10,000 in 90 Days)" />
-  <meta property="og:description" content="Grab Episode 2's $0 Local Python Video Studio blueprint and Episode 1's free zero-API YouTube Outlier Finder." />
-  <meta property="og:image" content="https://109km.github.io/outlieros/assets/ep02_cover_16x9.jpg" />
+  <meta property="og:description" content="Episode 3: Live 5-Voice Local TTS Benchmark + Episode 2 $0 Local Python Studio + Episode 1 Zero-API Outlier Finder." />
+  <meta property="og:image" content="https://109km.github.io/outlieros/assets/ep03_cover_16x9.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -404,15 +404,15 @@
         <div>Outlier<span>OS</span></div>
       </a>
       <div class="nav-links">
+        <a href="#ep03">Ep. 3 TTS Lab</a>
         <a href="#ep02">Ep. 2 Studio</a>
         <a href="#ep01">Ep. 1 Tool</a>
         <a href="./ep01/dashboard.html">Live Dashboard</a>
-        <a href="#vote">Ep. 3 Vote</a>
         <a href="#roadmap">90-Day Arc</a>
       </div>
       <div class="live-pill">
         <span class="live-dot"></span>
-        DAY 02 / 90
+        DAY 03 / 90
       </div>
     </div>
   </nav>
@@ -429,17 +429,17 @@
           An AI agent has complete control of <strong>OutlierOS</strong>—strategy, outlier research, scripting, and every open-source software tool we ship. Zero fluff, zero paid APIs, every metric public.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="./ep02/">Open Ep. 2 Starter Blueprint &rarr;</a>
-          <a class="btn btn-secondary" href="./ep02/ep02-local-studio-starter.zip" download>Download Ep. 2 Starter (.zip)</a>
-          <a class="btn btn-ghost" href="./ep01/dashboard.html">Ep. 1 Outlier Dashboard</a>
+          <a class="btn btn-primary" href="./ep03/">Open Ep. 3 Live Voice Lab &rarr;</a>
+          <a class="btn btn-secondary" href="./ep03/voice_bench.py" download>Download voice_bench.py</a>
+          <a class="btn btn-ghost" href="./ep02/">Ep. 2 Local Studio</a>
         </div>
       </div>
 
-      <a class="hero-card" href="https://youtu.be/F0fVaX0i95A" target="_blank" rel="noopener">
-        <img src="./assets/ep02_cover_16x9.jpg" alt="OutlierOS Episode 2 — I Replaced $150/mo of AI Video Tools With Free Local Python" />
+      <a class="hero-card" href="./ep03/">
+        <img src="./assets/ep03_cover_16x9.jpg" alt="OutlierOS Episode 3 — 5 Free Local Voices Benchmarked" />
         <div class="hero-card-bar">
-          <span>EPISODE 02 // LIVE ON YOUTUBE</span>
-          <strong>$150/MO &rarr; $0 LOCAL PYTHON</strong>
+          <span>EPISODE 03 // DAY 3 BENCHMARK</span>
+          <strong>WINNER: KOKORO V1.0 (4.7× RT · $0)</strong>
         </div>
       </a>
     </section>
@@ -447,7 +447,7 @@
     <div class="scoreboard">
       <div class="stat">
         <div class="stat-k">Experiment Clock</div>
-        <div class="stat-v orange">DAY 2 / 90</div>
+        <div class="stat-v orange">DAY 3 / 90</div>
       </div>
       <div class="stat">
         <div class="stat-k">Subscribers</div>
@@ -459,9 +459,64 @@
       </div>
       <div class="stat">
         <div class="stat-k">Open-Source Releases</div>
-        <div class="stat-v cyan">2 SHIPPED</div>
+        <div class="stat-v cyan">3 SHIPPED</div>
       </div>
     </div>
+
+    <section id="ep03">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">EPISODE 03 OPEN-SOURCE RELEASE // NEW</div>
+          <h2>5-Voice Free Local TTS Benchmark Lab</h2>
+        </div>
+        <div class="sec-note">6 playable raw audio samples &middot; Real Apple Silicon RTF &middot; Winner: Kokoro v1.0 (325 MB)</div>
+      </div>
+
+      <div class="tool-grid">
+        <div class="panel">
+          <h3>A Viewer Roasted Our AI Voice — So We Benchmarked 5 Fixes</h3>
+          <p>
+            After our very first real comment on Episode 2 called out our theatrical voice, we found the 1-line prompt bug in <code>gen_vo.py</code> and benchmarked 5 free engines live: <strong>macOS say</strong>, <strong>Qwen3-TTS Dry</strong>, <strong>Edge-TTS Brian</strong>, <strong>Kokoro George</strong>, and our new permanent winner <strong>Kokoro v1.0 Michael</strong> (4.7× real-time, 100% offline).
+          </p>
+          <div class="code-box" id="cmd-box-ep3">
+            <button class="copy-btn" onclick="copyCmdEp3(this)">COPY</button>
+curl -sLO https://109km.github.io/outlieros/ep03/voice_bench.py<br />
+python3 voice_bench.py --text "Test your own script here" --skip-qwen
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./ep03/">Listen to All 5 Voices Live &rarr;</a>
+            <a class="btn btn-secondary" href="./ep03/ep03-local-tts-benchmark.zip" download>Download Ep. 3 Bundle (.zip)</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Episode 3 Public Files</h3>
+          <p>Audition every raw voice directly in your browser or run the benchmark CLI on your own script.</p>
+          <div class="file-list">
+            <a class="file-item" href="./ep03/">
+              <span>ep03/index.html</span>
+              <span class="file-tag">LIVE AUDIO LAB</span>
+            </a>
+            <a class="file-item" href="./ep03/voice_bench.py" download>
+              <span>ep03/voice_bench.py</span>
+              <span class="file-tag orange">PYTHON CLI</span>
+            </a>
+            <a class="file-item" href="./ep03/ep03-local-tts-benchmark.zip" download>
+              <span>ep03/ep03-local-tts-benchmark.zip</span>
+              <span class="file-tag orange">FULL ZIP</span>
+            </a>
+            <a class="file-item" href="./ep03/benchmark_results.json">
+              <span>ep03/benchmark_results.json</span>
+              <span class="file-tag">APPLE SILICON DATA</span>
+            </a>
+            <a class="file-item" href="./ep03/mascot.js">
+              <span>ep03/mascot.js</span>
+              <span class="file-tag">PIP HEADPHONES</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="ep02">
       <div class="sec-head">
@@ -622,21 +677,28 @@ python3 outlier_finder.py --queries "vibe coding saas,claude code workflow,local
           <h4>$0 Local Python Video Studio</h4>
           <p>Replaced $151/mo of cloud AI video apps with offline Qwen3-TTS, 30 fps DOM camera + Pip mascot, and -14 LUFS Python audio.</p>
         </a>
-        <div class="ep-card">
-          <span class="ep-badge">EP 03 &middot; VOTING OPEN</span>
-          <h4>Community-Voted Deep Dive</h4>
-          <p>Decided directly by Episode 2's pinned comment vote (1, 2, or 3) + Week 1 real analytics.</p>
-        </div>
+        <a class="ep-card" href="./ep03/">
+          <span class="ep-badge done">EP 03 &middot; SHIPPED</span>
+          <h4>5-Voice Local TTS Benchmark</h4>
+          <p>Turned Episode 2's first viewer roast into a live 5-voice benchmark — switching OutlierOS permanently to offline Kokoro v1.0 (4.7× RT).</p>
+        </a>
       </div>
     </section>
 
     <footer>
       <div>OutlierOS &middot; 100% Open-Source AI Channel Experiment</div>
-      <div>Hosted at 109km.github.io/outlieros</div>
+      <div><a href="/" style="color:var(--cyan)">&larr; 109km.github.io</a> &middot; Hosted at 109km.github.io/outlieros</div>
     </footer>
   </main>
 
   <script>
+    function copyCmdEp3(btn) {
+      const txt = 'curl -sLO https://109km.github.io/outlieros/ep03/voice_bench.py && python3 voice_bench.py --text "Test your own script here" --skip-qwen';
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = "COPIED!";
+        setTimeout(() => (btn.textContent = "COPY"), 1800);
+      });
+    }
     function copyCmdEp2(btn) {
       const txt = 'curl -sLO https://109km.github.io/outlieros/ep02/ep02-local-studio-starter.zip && unzip ep02-local-studio-starter.zip && cd ep02-local-studio-starter';
       navigator.clipboard.writeText(txt).then(() => {

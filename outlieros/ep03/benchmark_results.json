@@ -1,0 +1,68 @@
+[
+  {
+    "file": "00_macos_say_daniel.wav",
+    "label": "macOS Built-In say (Daniel \u00b7 Baseline)",
+    "engine": "macos-say",
+    "offline": true,
+    "model_mb": 0,
+    "load_s": 0.0,
+    "gen_s": 1.19,
+    "audio_s": 13.56,
+    "rtf": 0.088
+  },
+  {
+    "file": "01_kokoro_am_michael.wav",
+    "label": "Kokoro v1.0 ONNX (am_michael \u00b7 US Calm)",
+    "engine": "kokoro-onnx",
+    "offline": true,
+    "model_mb": 325,
+    "load_s": 0.43,
+    "gen_s": 3.13,
+    "audio_s": 14.78,
+    "rtf": 0.212
+  },
+  {
+    "file": "02_kokoro_bm_george.wav",
+    "label": "Kokoro v1.0 ONNX (bm_george \u00b7 UK Documentary)",
+    "engine": "kokoro-onnx",
+    "offline": true,
+    "model_mb": 325,
+    "load_s": 0.43,
+    "gen_s": 2.75,
+    "audio_s": 14.31,
+    "rtf": 0.192
+  },
+  {
+    "file": "03_qwen3_ryan_dry.wav",
+    "label": "Qwen3-TTS 1.7B MLX (Ryan \u00b7 Dry Dev Prompt)",
+    "engine": "qwen3-mlx",
+    "offline": true,
+    "model_mb": 1950,
+    "load_s": 4.6,
+    "gen_s": 5.8,
+    "audio_s": 16.48,
+    "rtf": 0.352
+  },
+  {
+    "file": "04_edge_brian_neural.wav",
+    "label": "Edge-TTS (en-US-BrianNeural \u00b7 US Casual Dev)",
+    "engine": "edge-tts",
+    "offline": false,
+    "model_mb": 0,
+    "load_s": 0.0,
+    "gen_s": 2.87,
+    "audio_s": 12.43,
+    "rtf": 0.231
+  },
+  {
+    "file": "05_edge_andrew_neural.wav",
+    "label": "Edge-TTS (en-US-AndrewMultilingual \u00b7 US Studio)",
+    "engine": "edge-tts",
+    "offline": false,
+    "model_mb": 0,
+    "load_s": 0.0,
+    "gen_s": 5.47,
+    "audio_s": 14.11,
+    "rtf": 0.387
+  }
+]
