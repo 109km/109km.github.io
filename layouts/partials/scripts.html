@@ -1,0 +1,20 @@
+<script>
+  (function () {
+    var header = document.getElementById("site-header");
+    if (header) {
+      var syncHeader = function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
+    }
+  })();
+</script>
+{{- if .IsPage -}}
+<script src="{{ "js/highlight.min.js" | relURL }}"></script>
+<script>
+  if (window.hljs) {
+    hljs.initHighlightingOnLoad();
+  }
+</script>
+{{- end -}}

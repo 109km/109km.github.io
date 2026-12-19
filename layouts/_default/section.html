@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $allPosts := where .Pages "Type" "in" site.Params.mainSections -}}
+  {{- $categories := site.Taxonomies.categories.ByCount -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">Posts</h1>
+        <p class="masthead-summary">
+          {{ len $allPosts }} standalone essays, frontend architecture notes, algorithm studies, and reading reflections indexed by year and category.
+        </p>
+      </div>
+    </section>
+
+    <section class="archive-section" aria-label="Posts archive">
+      <div class="container">
+        <div class="filter-toolbar filter-toolbar--stacked">
+          <div class="segmented-control" role="tablist" aria-label="Filter posts by category">
+            <button type="button" class="filter-tab" role="tab" aria-selected="true" data-cat="all">
+              All <span class="filter-tab-count">{{ len $allPosts }}</span>
+            </button>
+            {{- range $categories -}}
+            {{- $label := or .Page.Title .Name -}}
+            <button
+              type="button"
+              class="filter-tab"
+              role="tab"
+              aria-selected="false"
+              data-cat="{{ lower .Name }}"
+              data-cat-label="{{ $label }}"
+            >
+              {{ $label }} <span class="filter-tab-count">{{ .Count }}</span>
+            </button>
+            {{- end -}}
+          </div>
+          <p class="filter-status" id="posts-status" aria-live="polite">
+            Showing {{ len $allPosts }} posts
+          </p>
+        </div>
+
+        <div id="posts-archive">
+          {{- range $allPosts.GroupByDate "2006" -}}
+          <section class="year-group" data-year="{{ .Key }}">
+            <h2 class="year-heading">{{ .Key }}</h2>
+            <ul class="archive-list">
+              {{- range .Pages -}}
+              {{- $catSlugs := slice -}}
+              {{- range .Params.categories -}}
+                {{- $catSlugs = $catSlugs | append (lower .) -}}
+              {{- end -}}
+              <li class="archive-row" data-cats="{{ delimit $catSlugs "|" }}">
+                <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">
+                  {{ .Date.Format "Jan 02" }}
+                </time>
+                <a class="archive-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <div class="archive-cats">
+                  {{- range .Params.categories -}}
+                  {{- $termPage := site.GetPage (printf "/categories/%s" (urlize .)) -}}
+                  <a
+                    class="archive-cat-link"
+                    href="{{ if $termPage }}{{ $termPage.RelPermalink }}{{ else }}{{ printf "/categories/%s/" (urlize .) | relURL }}{{ end }}"
+                  >
+                    {{ . }}
+                  </a>
+                  {{- end -}}
+                </div>
+              </li>
+              {{- end -}}
+            </ul>
+          </section>
+          {{- end -}}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".filter-tab[data-cat]"));
+      var groups = Array.prototype.slice.call(document.querySelectorAll("#posts-archive .year-group"));
+      var status = document.getElementById("posts-status");
+      if (!tabs.length || !groups.length) return;
+
+      function applyFilter(catKey, pushUrl) {
+        var normalized = (catKey || "all").toLowerCase();
+        var activeTab = tabs.find(function (t) {
+          return t.getAttribute("data-cat") === normalized;
+        }) || tabs[0];
+        var chosenKey = activeTab.getAttribute("data-cat");
+        var chosenLabel = activeTab.getAttribute("data-cat-label") || "";
+        var totalVisible = 0;
+
+        tabs.forEach(function (tab) {
+          tab.setAttribute("aria-selected", String(tab === activeTab));
+        });
+
+        groups.forEach(function (group) {
+          var rows = Array.prototype.slice.call(group.querySelectorAll(".archive-row"));
+          var visibleInYear = 0;
+          rows.forEach(function (row) {
+            var cats = (row.getAttribute("data-cats") || "").split("|").filter(Boolean);
+            var match = chosenKey === "all" || cats.indexOf(chosenKey) !== -1;
+            row.hidden = !match;
+            if (match) visibleInYear += 1;
+          });
+          group.hidden = visibleInYear === 0;
+          totalVisible += visibleInYear;
+        });
+
+        if (status) {
+          status.textContent =
+            chosenKey === "all"
+              ? "Showing " + totalVisible + " posts"
+              : "Showing " + totalVisible + (totalVisible === 1 ? " post in " : " posts in ") + chosenLabel;
+        }
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (chosenKey === "all") {
+            url.searchParams.delete("category");
+          } else {
+            url.searchParams.set("category", chosenKey);
+          }
+          window.history.replaceState(null, "", url.pathname + url.search);
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          applyFilter(tab.getAttribute("data-cat"), true);
+        });
+      });
+
+      var initial = new URLSearchParams(window.location.search).get("category");
+      if (initial) {
+        applyFilter(initial, false);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $projects := site.Data.projects.items -}}
+  {{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections -}}
+  {{- $recentPosts := first 4 $posts -}}
+  {{- $totalProjects := len $projects -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">Picked projects and interactive worlds</h1>
+        <p class="masthead-summary">
+          Browser-native builds from 109km spanning open-source AI video systems, 3D audio sanctuaries, and real-time web graphics.
+        </p>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects" aria-label="Picked projects">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="Filter projects by track">
+            <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all">
+              All <span class="filter-tab-count">{{ $totalProjects }}</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="systems">
+              AI &amp; Systems
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="interactive">
+              Interactive 3D
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="audio">
+              Audio &amp; Craft
+            </button>
+          </div>
+          <p class="filter-status" id="projects-status" aria-live="polite">
+            Showing {{ $totalProjects }} picked projects
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          {{- range $index, $item := $projects -}}
+          <article
+            class="project-card{{ if $item.featured }} is-featured{{ end }}"
+            data-track="{{ $item.category }}"
+          >
+            <a
+              class="project-media-link"
+              href="{{ $item.url }}"
+              {{- if $item.external }} target="_blank" rel="noreferrer"{{ end }}
+              aria-label="Open {{ $item.title }}"
+            >
+              <img
+                class="project-media"
+                src="{{ $item.image | relURL }}"
+                alt="{{ $item.alt }}"
+                width="1280"
+                height="720"
+                {{ if gt $index 2 }}loading="lazy"{{ end }}
+              />
+            </a>
+
+            <div class="project-body">
+              {{- if $item.featured -}}
+              <h2 class="project-title">
+                <a href="{{ $item.url }}"{{- if $item.external }} target="_blank" rel="noreferrer"{{ end }}>
+                  {{ $item.title }}
+                </a>
+              </h2>
+              {{- else -}}
+              <h3 class="project-title">
+                <a href="{{ $item.url }}"{{- if $item.external }} target="_blank" rel="noreferrer"{{ end }}>
+                  {{ $item.title }}
+                </a>
+              </h3>
+              {{- end -}}
+
+              <p class="project-desc">{{ $item.summary }}</p>
+
+              {{- if $item.featured -}}
+              <div class="project-meta">{{ $item.meta }}</div>
+              <div class="project-featured-actions">
+                <a
+                  class="btn-primary"
+                  href="{{ $item.url }}"
+                  {{- if $item.external }} target="_blank" rel="noreferrer"{{ end }}
+                >
+                  {{ $item.cta }} <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+              {{- else -}}
+              <div class="project-foot">
+                <span class="project-meta">{{ $item.meta }}</span>
+                <a
+                  class="project-link"
+                  href="{{ $item.url }}"
+                  {{- if $item.external }} target="_blank" rel="noreferrer"{{ end }}
+                >
+                  Open <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+              {{- end -}}
+            </div>
+          </article>
+          {{- end -}}
+        </div>
+      </div>
+    </section>
+
+    <section class="writing-bridge" aria-labelledby="writing-heading">
+      <div class="container writing-bridge-grid">
+        <div class="writing-intro">
+          <h2 class="section-heading" id="writing-heading">Posts</h2>
+          <p>
+            Essays, frontend architecture notes, algorithm studies, and reading logs live in their own standalone archive organized by year and category.
+          </p>
+          <a class="text-cta" href="{{ "/posts/" | relURL }}">
+            Browse all {{ len $posts }} posts <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <ul class="compact-post-list">
+          {{- range $recentPosts -}}
+          <li class="compact-post-row">
+            <time class="compact-post-date" datetime="{{ .Date.Format "2006-01-02" }}">
+              {{ .Date.Format "Jan 2006" }}
+            </time>
+            <a class="compact-post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- with .Params.categories -}}
+            {{- $firstCat := index . 0 -}}
+            {{- $termPage := site.GetPage (printf "/categories/%s" (urlize $firstCat)) -}}
+            <a class="compact-post-cat" href="{{ if $termPage }}{{ $termPage.RelPermalink }}{{ else }}{{ printf "/categories/%s/" (urlize $firstCat) | relURL }}{{ end }}">
+              {{ $firstCat }}
+            </a>
+            {{- end -}}
+          </li>
+          {{- end -}}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".filter-tab[data-filter]"));
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#projects-grid .project-card"));
+      var status = document.getElementById("projects-status");
+      if (!tabs.length || !cards.length) return;
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var track = tab.getAttribute("data-filter");
+          var visible = 0;
+
+          tabs.forEach(function (item) {
+            item.setAttribute("aria-selected", String(item === tab));
+          });
+
+          cards.forEach(function (card) {
+            var match = track === "all" || card.getAttribute("data-track") === track;
+            card.hidden = !match;
+            if (match) visible += 1;
+          });
+
+          if (status) {
+            status.textContent =
+              track === "all"
+                ? "Showing " + visible + " picked projects"
+                : "Showing " + visible + (visible === 1 ? " project" : " projects");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

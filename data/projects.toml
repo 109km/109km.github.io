@@ -1,0 +1,114 @@
+# Curated picked projects displayed on the 109km homepage.
+# Reorder, add, or edit entries here and run `npm run build` (`hugo -d ./`).
+
+[[items]]
+title = "OutlierOS"
+url = "/outlieros/"
+external = false
+featured = true
+category = "systems"
+categoryLabel = "AI & Systems"
+year = "2026"
+image = "/images/projects/outlieros.jpg"
+alt = "OutlierOS 0 to 10K subscribers in 90 days editorial cover"
+summary = "Open-source 90-day experiment putting an AI agent in charge of growing a YouTube channel from 0 to 10,000 subscribers, featuring the live Outlier Dashboard and the $0 local Python video studio blueprint."
+meta = "AI Experiment · YouTube Growth OS · Local Python Studio"
+cta = "Open OutlierOS"
+
+[[items]]
+title = "Meowkugyo ASMR · 猫猫木鱼伴睡版"
+url = "https://109km.github.io/2026-DEC-AI-CODING/cat-mokugyo-asmr/"
+external = true
+featured = false
+category = "audio"
+categoryLabel = "Audio & Craft"
+year = "2026"
+image = "/images/projects/cat-mokugyo-asmr.jpg"
+alt = "Meowkugyo ASMR cozy 3D cat sanctuary with wooden fish and singing bowl"
+summary = "Cozy 3D cat wooden fish and singing bowl meditation sanctuary with real recorded acoustics, calm temple Auto-Chant, and overnight Sleep and ASMR Mode."
+meta = "Three.js · Real Acoustic Web Audio · ASMR & Sleep"
+cta = "Open experience"
+
+[[items]]
+title = "五味工坊 · Wuwei Atelier"
+url = "https://109km.github.io/2026-DEC-AI-CODING/chinese-culinary-atelier/"
+external = true
+featured = false
+category = "interactive"
+categoryLabel = "Interactive 3D"
+year = "2026"
+image = "/images/projects/chinese-culinary-atelier.jpg"
+alt = "Wuwei Atelier minimalist bamboo steamer opening cover on travertine stone"
+summary = "Scroll step by step through five classic Chinese dishes including Peking Roast Duck, Xiaolongbao, Mapo Tofu, Dongpo Pork, and Har Gow from 197 layered culinary frames."
+meta = "2.5D Canvas · 4K WebP · Bilingual EN/中文"
+cta = "Open experience"
+
+[[items]]
+title = "SOLÉA Fine Anklet Atelier"
+url = "https://109km.github.io/2026-DEC-AI-CODING/solea-anklets/"
+external = true
+featured = false
+category = "interactive"
+categoryLabel = "Interactive 3D"
+year = "2026"
+image = "/images/projects/solea-anklets.jpg"
+alt = "SOLEA Fine Anklet Atelier showcasing six gold, diamond, and Akoya pearl anklets"
+summary = "Style six high-jewelry gold, diamond, and Akoya pearl anklets on a relightable 2.5D WebGL2 stage with 4K macro zoom and a four-band perception scanner."
+meta = "WebGL2 · 4K AVIF · Live relighting & optics"
+cta = "Open experience"
+
+[[items]]
+title = "Meowkugyo · 猫猫木鱼"
+url = "https://109km.github.io/2026-DEC-AI-CODING/cat-mokugyo/"
+external = true
+featured = false
+category = "audio"
+categoryLabel = "Audio & Craft"
+year = "2026"
+image = "/images/projects/cat-mokugyo.jpg"
+alt = "Meowkugyo cozy 3D cat sanctuary with wooden fish and collectibles"
+summary = "Tap pitched wooden fish with seven cozy 3D cats, perform world songs in Band Mode, travel across twelve cultural scenes, and decorate your cat home."
+meta = "Three.js · Web Audio · Desktop & mobile"
+cta = "Open experience"
+
+[[items]]
+title = "GLAZE Cake Studio"
+url = "https://109km.github.io/2026-DEC-AI-CODING/glaze-cake/"
+external = true
+featured = false
+category = "interactive"
+categoryLabel = "Interactive 3D"
+year = "2026"
+image = "/images/projects/glaze-cake.jpg"
+alt = "GLAZE Cake Studio interactive nine-layer 3D cake builder"
+summary = "Build a nine-layer patisserie cake with custom sponges, piped cream rings, fruit compotes, and drips, then slice or explode the tower in 3D."
+meta = "Three.js · React · Desktop & mobile"
+cta = "Open experience"
+
+[[items]]
+title = "The Golden Line: Jeep"
+url = "https://109km.github.io/2026-DEC-AI-CODING/golden-line-jeep/"
+external = true
+featured = false
+category = "interactive"
+categoryLabel = "Interactive 3D"
+year = "2026"
+image = "/images/projects/golden-line-jeep.jpg"
+alt = "The Golden Line off-road Jeep driving across golden wheat fields"
+summary = "Drive an endless desert-to-coast off-road trip through golden wheat fields, red-rock canyons, hydroelectric dams, and lighthouses with live weather."
+meta = "Three.js · WebGPU · Desktop Chrome or Edge"
+cta = "Open experience"
+
+[[items]]
+title = "iPod Classic 3D"
+url = "https://109km.github.io/2026-DEC-AI-CODING/ipod-classic/"
+external = true
+featured = false
+category = "audio"
+categoryLabel = "Audio & Craft"
+year = "2026"
+image = "/images/projects/ipod-classic.jpg"
+alt = "iPod Classic 3D interactive studio music player"
+summary = "Spin a tactile 3D Click Wheel to browse Cover Flow albums, scrub full-length music via Web Audio, and inspect anodized aluminum and mirror-steel finishes."
+meta = "Three.js · Web Audio · Interactive playback"
+cta = "Open experience"

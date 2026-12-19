@@ -3,12 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="Hugo 0.83.1" />
-
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="阿信" />
   <meta property="og:url" content="https://109km.github.io/posts/stack-in-front-end/" />
-  <link rel="canonical" href="https://109km.github.io/posts/stack-in-front-end/" /><link rel="shortcut icon" href="/images/default_avatar.png" type="image/x-png" /><script type="application/ld+json">
+  <link rel="canonical" href="https://109km.github.io/posts/stack-in-front-end/" /><link rel="icon" href="/images/default_avatar.png" type="image/png" /><script type="application/ld+json">
   {
       "@context" : "http://schema.org",
       "@type" : "BlogPosting",
@@ -33,8 +31,8 @@
       "keywords" : [  ]
   }
 </script>
-<title>前端开发中的栈 - 109km is a distance.</title>
-  <meta property="og:title" content="前端开发中的栈 - 109km is a distance." />
+<title>前端开发中的栈 · 109km</title>
+  <meta property="og:title" content="前端开发中的栈 · 109km" />
   <meta property="og:type" content="article" />
   <meta name="description" content="Stack in front end A brief introduction of stack This data structure is like a cup, if we pouring some water into the cup, the last water to be poured is the first to be drunk.
 In another word, this structure reverses the origin order: first in last out.
@@ -42,62 +40,48 @@ The picture below shows how the mechanism works.
 Here is the example implementation of stack:
 class Stack { constructor() { this.elements = [] } get length() { return this." />
 
-  <link rel="stylesheet" href="/css/flexboxgrid-6.3.1.min.css" />
-  <link rel="stylesheet" href="/css/github-markdown.min.css" />
-  <link rel="stylesheet" href="/css/highlight/vs2015.css" />
-  <link rel="stylesheet" href="/css/index.css">
-  <link href="/index.xml" rel="alternate" type="application/rss+xml"
-    title="109km is a distance.">
-  
-  
-  
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  /><link rel="stylesheet" href="/css/highlight/vs2015.css" /><link rel="stylesheet" href="/css/index.css" />
+  <link
+    href="/index.xml"
+    rel="alternate"
+    type="application/rss+xml"
+    title="109km is a distance."
+  />
 
   
 </head>
 
+
 <body>
-  <article class="post " id="article">
-    <div class="row">
-      <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2 col-lg-6 col-lg-offset-3">
-        <div class="site-header">
-          
-<header>
-  <div class="signatures site-title">
-    <a href="/">109km</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand-wordmark" href="/">
+      109km<span class="brand-dot" aria-hidden="true"></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/">Projects</a>
+      <a href="/posts/" aria-current="page">Posts</a>
+      <a href="https://github.com/109km" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
   </div>
 </header>
-<div class="row end-xs">
-  
-  
-</div>
-<div class="header-line"></div>
 
-        </div>
-        <header class="post-header">
-          <h1 class="post-title">前端开发中的栈</h1>
-          
-          <div class="row post-desc">
-            <div class="col-xs-6">
-              
-              <time class="post-date" datetime="2020-11-25 00:00:00 CST">
-                25 Nov 2020
-              </time>
-              
-            </div>
-            <div class="col-xs-6">
-              
-              <div class="post-author">
-                <a target="_blank" href="">@阿信</a>
-              </div>
-              
-            </div>
-          </div>
-          
-        </header>
 
-        <div class="post-content markdown-body">
-          <h1 id="stack-in-front-end">Stack in front end</h1>
+  <main class="article-shell">
+    <article class="container-reading" id="article">
+      <a class="article-back" href="/posts/">&larr; All posts</a>
+
+      <header class="article-header">
+        <h1 class="article-title">前端开发中的栈</h1><div class="article-meta"><time datetime="2020-11-25">25 Nov 2020</time><span class="meta-sep" aria-hidden="true">/</span>
+          <span>阿信</span><span class="meta-sep" aria-hidden="true">/</span><a href="/categories/%E7%AE%97%E6%B3%95/">算法</a></div></header>
+
+      <div class="article-prose">
+        <h1 id="stack-in-front-end">Stack in front end</h1>
 <h2 id="a-brief-introduction-of-stack">A brief introduction of <code>stack</code></h2>
 <p>This data structure is like a cup, if we pouring some water into the cup, the last water to be poured is the first to be drunk.</p>
 <p>In another word, this structure reverses the origin order: first in last out.</p>
@@ -381,68 +365,37 @@ class Stack { constructor() { this.elements = [] } get length() { return this." 
 <span style="color:#a6e22e">s</span>.<span style="color:#a6e22e">pop</span>()
 <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">log</span>(<span style="color:#a6e22e">s</span>.<span style="color:#a6e22e">getMin</span>()) <span style="color:#75715e">// 2
 </span></code></pre></div>
-        </div>
+      </div></article>
+  </main>
 
-        <div class="row middle-xs">
-          <div class="col-xs-12">
-            
-            <div class="post-category">
-              <a href="/categories/%e7%ae%97%e6%b3%95/">
-                算法
-              </a>
-            </div>
-            
-          </div>
-        </div>
-
-        
-        
-
-        
-        
-        <div style="height: 50px;"></div>
-        
-        
-
-        <div class="site-footer">
-  
-  <div class="site-footer-item">
-    <a href="https://github.com/109km/index.xml" target="_blank">RSS</a>
-  </div>
-  
-  <div class="site-footer-item">
-    <a href="https://github.com/109km" target="_blank">Github</a>
-  </div>
-  
-  <div class="site-footer-item">
-    <a href="https://gohugo.io/" target="_blank">Powered by Hugo</a>
-  </div>
-  
-  <div class="site-footer-item">
-    <a href="https://github.com/joway/hugo-theme-yinyang" target="_blank">Theme: Yingyang</a>
-  </div>
-  
-  
-</div>
-
-      </div>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <span>109km · 109km 是一段路程。</span>
+    <div class="footer-links">
+      <a href="/">Projects</a>
+      <a href="/posts/">Posts</a>
+      <a href="/categories/">Categories</a>
+      <a href="/index.xml">RSS</a>
+      <a href="https://github.com/109km" target="_blank" rel="noreferrer">GitHub</a>
     </div>
-  </article>
+  </div>
+</footer>
 
-  <script src="/js/highlight.min.js"></script>
-
-
+  <script>
+  (function () {
+    var header = document.getElementById("site-header");
+    if (header) {
+      var syncHeader = function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
+    }
+  })();
+</script><script src="/js/highlight.min.js"></script>
 <script>
-  hljs.initHighlightingOnLoad();
-
-  
-  
-    
-    
-  
-</script>
-  
-
-</body>
-
+  if (window.hljs) {
+    hljs.initHighlightingOnLoad();
+  }
+</script></body>
 </html>

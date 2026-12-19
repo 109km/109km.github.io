@@ -1,0 +1,108 @@
+{{- if eq .Kind "taxonomy" -}}
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $terms := .Data.Terms.ByCount -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">{{ .Title }}</h1>
+        <p class="masthead-summary">
+          Browse every topic across the standalone posts archive, ordered by number of articles.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Category directory">
+      <div class="categories-grid">
+        {{- range $terms -}}
+        {{- $label := or .Page.Title .Name -}}
+        {{- $latest := index .Pages 0 -}}
+        <article class="category-directory-item">
+          <div class="category-directory-head">
+            <h2 class="category-directory-name">
+              <a href="{{ .Page.RelPermalink }}">{{ $label }}</a>
+            </h2>
+            <span class="category-directory-count">
+              {{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}
+            </span>
+          </div>
+          {{- with $latest -}}
+          <p class="category-directory-latest">
+            Latest: {{ .Title }} ({{ .Date.Format "Jan 2006" }})
+          </p>
+          {{- end -}}
+        </article>
+        {{- end -}}
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>
+{{- else -}}
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $posts := where .Pages "Type" "in" site.Params.mainSections -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">{{ or .Data.Term .Title }}</h1>
+        <p class="masthead-summary">
+          {{ len $posts }} {{ if eq (len $posts) 1 }}post{{ else }}posts{{ end }} in the standalone writing archive.
+        </p>
+      </div>
+    </section>
+
+    <section class="archive-section" aria-label="Posts list">
+      <div class="container">
+        <div id="posts-archive">
+          {{- range $posts.GroupByDate "2006" -}}
+          <section class="year-group">
+            <h2 class="year-heading">{{ .Key }}</h2>
+            <ul class="archive-list">
+              {{- range .Pages -}}
+              <li class="archive-row">
+                <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">
+                  {{ .Date.Format "Jan 02" }}
+                </time>
+                <a class="archive-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <div class="archive-cats">
+                  {{- range .Params.categories -}}
+                  {{- $termPage := site.GetPage (printf "/categories/%s" (urlize .)) -}}
+                  <a
+                    class="archive-cat-link"
+                    href="{{ if $termPage }}{{ $termPage.RelPermalink }}{{ else }}{{ printf "/categories/%s/" (urlize .) | relURL }}{{ end }}"
+                  >
+                    {{ . }}
+                  </a>
+                  {{- end -}}
+                </div>
+              </li>
+              {{- end -}}
+            </ul>
+          </section>
+          {{- end -}}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>
+{{- end -}}

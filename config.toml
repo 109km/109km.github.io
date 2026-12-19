@@ -21,7 +21,7 @@ pygmentsStyle = "monokai"
 
 [[params.socials]]
   name = "RSS"
-  link = "https://github.com/109km/index.xml"
+  link = "/index.xml"
 
 [[params.socials]]
   name = "Github"

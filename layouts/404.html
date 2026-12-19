@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  <main class="not-found">
+    <div class="container">
+      <h1 class="masthead-title">Page not found</h1>
+      <p>The page you requested does not exist or may have moved. Head back to the picked projects gallery or browse the standalone posts archive.</p>
+      <a class="btn-primary" href="{{ "/" | relURL }}">Back to projects &rarr;</a>
+    </div>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>
