@@ -1,0 +1,96 @@
+1
+00:00:00,400 --> 00:00:07,395
+Twelve hours after we uploaded Episode 2, our channel finally got its very first real human comment.
+
+2
+00:00:07,475 --> 00:00:15,246
+And they did not hold back: That AI voice is horrible. It sounds like the over-excited kid in every Disney cartoon.
+
+3
+00:00:15,326 --> 00:00:21,240
+Honestly, they were completely right. Listen to two seconds of what our old script actually shipped.
+
+4
+00:00:21,510 --> 00:00:29,006
+[OLD EP 02 · QWEN3 (THEATRICAL BUG)] Local Python rendered this frame offline at thirty frames per second with zero cloud bills.
+
+5
+00:00:29,446 --> 00:00:34,643
+Yikes. That single line of hype makes technical viewers click off in under ten seconds.
+
+6
+00:00:34,723 --> 00:00:43,848
+When I opened our voice script, I found the exact culprit on line twenty-four: a default prompt asking for a warm smile and engaging energy.
+
+7
+00:00:43,928 --> 00:00:58,516
+But fixing a bad voice takes more than deleting one adjective. So on Day 3 of our 90-day challenge to hit ten thousand subscribers, I benchmarked five free voices on this Mac—and you are about to hear all five live.
+
+8
+00:00:59,086 --> 00:01:08,566
+Contender one: built-in macOS say. Zero megabytes to install, eleven times faster than real time—but here is how it sounds.
+
+9
+00:01:08,736 --> 00:01:14,140
+[01 · MACOS SAY (DANIEL) · 11.4x RT] Local Python rendered this frame offline at thirty frames per second with zero cloud bills.
+
+10
+00:01:14,460 --> 00:01:20,972
+Instant speed, zero warmth—great for terminal alerts, instant death for YouTube retention.
+
+11
+00:01:21,052 --> 00:01:31,385
+Contender two: the same local Qwen 3 model from Episode 2, except we ripped out the warm-smile prompt and forced a flat, dry senior-engineer tone.
+
+12
+00:01:31,555 --> 00:01:38,023
+[02 · QWEN3 1.7B MLX (DRY PROMPT) · 2.8x RT] Local Python rendered this frame offline at thirty frames per second with zero cloud bills.
+
+13
+00:01:38,343 --> 00:01:46,435
+Way calmer—just from changing one prompt string. Yet it still weighs nearly two gigabytes and runs slower than lightweight models.
+
+14
+00:01:46,515 --> 00:01:55,969
+Contender three: free Edge TTS, Brian Neural. Zero local disk space, four times real time, clean conversational pacing.
+
+15
+00:01:56,139 --> 00:02:01,638
+[03 · EDGE-TTS (BRIAN NEURAL) · 4.3x RT] Local Python rendered this frame offline at thirty frames per second with zero cloud bills.
+
+16
+00:02:01,958 --> 00:02:07,057
+Impressive for free—but the moment you turn Wi-Fi off, cloud servers die.
+
+17
+00:02:07,137 --> 00:02:17,979
+Contender four: Kokoro version one, George—a three hundred twenty-five megabyte Apache two model running five times faster than real time completely offline.
+
+18
+00:02:18,149 --> 00:02:24,941
+[04 · KOKORO V1.0 (BM_GEORGE) · 5.2x RT] Local Python rendered this frame offline at thirty frames per second with zero cloud bills.
+
+19
+00:02:25,261 --> 00:02:34,278
+Crisp documentary polish—and now contender five, the exact voice narrating this entire video: Kokoro version one, Michael.
+
+20
+00:02:34,448 --> 00:02:40,452
+[05 · KOKORO V1.0 (AM_MICHAEL) · 4.7x RT · WINNER] Local Python rendered this frame offline at thirty frames per second with zero cloud bills.
+
+21
+00:02:41,122 --> 00:02:51,279
+Three hundred twenty-five megabytes on disk, nearly five times real time on Apple Silicon, zero internet required, and zero cartoon drama.
+
+22
+00:02:51,359 --> 00:02:58,616
+Better yet, we still run every clip through local Whisper to catch mispronunciations before a single frame renders.
+
+23
+00:02:59,136 --> 00:03:12,592
+So starting right now, Kokoro Michael is the permanent voice of Outlier OS—and if you want to run this exact five-voice benchmark on your own machine, grab the free Python script on our hub linked below.
+
+24
+00:03:13,012 --> 00:03:22,763
+Viewers do not quit faceless videos because an AI spoke the words—they quit because the voice sounds like it is trying too hard to sell them something.
+
