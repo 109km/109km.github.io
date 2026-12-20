@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac Mini Local AI RAM &amp; Speed Calculator — OutlierOS Ep. 04</title>
+  <meta name="description" content="Free interactive Apple Silicon Mac Mini (M4 & M4 Pro) local AI RAM, KV cache, and token/sec speed calculator for 16GB, 24GB, 32GB, 48GB, and 64GB models." />
+  <link rel="icon" type="image/jpeg" href="../assets/outlieros_avatar.jpg" />
+  <meta property="og:title" content="Mac Mini Local AI RAM & Speed Calculator (16GB vs 32GB vs 64GB)" />
+  <meta property="og:description" content="Predict exact local LLM fit, KV cache overhead, and tok/s speed on any Mac mini M4 or M4 Pro before you buy." />
+  <meta property="og:image" content="https://109km.github.io/outlieros/ep04/cover_16x9.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060913; --surface: #0d1424; --surface-2: #131d33; --border: #20304f;
+      --text: #eef2ff; --muted: #94a3b8; --cyan: #22d3ee; --orange: #fb923c;
+      --orange-deep: #ea580c; --green: #34d399; --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.14), transparent 38%),
+        radial-gradient(circle at 14% 22%, rgba(251, 146, 60, 0.11), transparent 36%),
+        var(--bg);
+      color: var(--text); line-height: 1.6; min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(6, 9, 19, 0.85); border-bottom: 1px solid rgba(32, 48, 79, 0.7); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Archivo Black", sans-serif; font-size: 19px; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(34, 211, 238, 0.5); }
+    .brand span { color: var(--cyan); }
+    .back-link { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--cyan); }
+
+    .hero { padding: 48px 0 28px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--orange); text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-family: "Archivo Black", sans-serif; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 14px; }
+    h1 .hi-cyan { color: var(--cyan); } h1 .hi-orange { color: var(--orange); }
+    .sub { color: #cbd5e1; font-size: 15.5px; }
+    .cover-card { background: var(--surface); border: 2px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+    .cover-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+
+    .calc-shell { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 30px; margin: 20px 0 42px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 30px; align-items: start; }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 8px; text-transform: uppercase; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-btn {
+      padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .opt-btn.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); color: var(--cyan); }
+    .opt-btn:hover { border-color: var(--cyan); }
+
+    .out-card { background: #070c18; border: 2px solid var(--border); border-radius: 18px; padding: 26px; }
+    .out-card.ok { border-color: var(--green); }
+    .out-card.tight { border-color: var(--orange); }
+    .out-card.fail { border-color: var(--red); }
+    .out-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 16px; }
+    .verdict-pill { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 800; padding: 6px 14px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .vp-ok { background: rgba(52, 211, 153, 0.20); color: var(--green); }
+    .vp-tight { background: rgba(251, 146, 60, 0.22); color: var(--orange); }
+    .vp-fail { background: rgba(248, 113, 113, 0.22); color: var(--red); }
+    .spd-big { font-family: "Archivo Black", sans-serif; font-size: 54px; line-height: 1; color: var(--cyan); }
+    .spd-big small { font-family: "JetBrains Mono", monospace; font-size: 18px; color: var(--muted); }
+    .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .m-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .m-box span { display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+    .m-box strong { font-family: "JetBrains Mono", monospace; font-size: 19px; color: #fff; }
+
+    .bar-wrap { height: 34px; background: #131d33; border-radius: 10px; border: 1px solid var(--border); display: flex; overflow: hidden; margin-bottom: 10px; }
+    .b-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+    .b-w { background: #06b6d4; color: #05202e; }
+    .b-kv { background: #f97316; color: #0b1324; }
+    .b-os { background: #475569; color: #f8fafc; }
+    .bar-note { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted); }
+    .cmd-strip { margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: #0d1424; border: 1px solid var(--border); font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: #a5f3fc; }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 46px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted); }
+    @media (max-width: 860px) { .hero, .calc-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <img src="../assets/outlieros_avatar.jpg" alt="OutlierOS" />
+        <div>Outlier<span>OS</span> // Ep. 04</div>
+      </a>
+      <a class="back-link" href="../">&larr; Back to OutlierOS Hub</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="kicker">INTERACTIVE HARDWARE CALCULATOR // EPISODE 04</div>
+        <h1>Mac Mini <span class="hi-cyan">Local AI</span><br /><span class="hi-orange">RAM &amp; Speed</span> Calculator</h1>
+        <p class="sub">Pick your Mac mini M4 / M4 Pro tier, model architecture (Dense vs. MoE), and context window to see real GPU memory fit, KV cache overhead, and predicted <code>tokens/sec</code> before you spend a dollar.</p>
+      </div>
+      <div class="cover-card">
+        <img src="./cover_16x9.jpg" alt="Why Local AI on a $599 Mac Mini Suddenly Works" />
+      </div>
+    </section>
+
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label>1. Mac Mini Configuration (Chip &amp; Unified Memory)</label>
+            <div class="btn-group" id="mac-btns"></div>
+          </div>
+
+          <div class="field">
+            <label>2. Local AI Model Preset (4-Bit Q4_K_M)</label>
+            <div class="btn-group" id="model-btns"></div>
+          </div>
+
+          <div class="field">
+            <label>3. Context Window (KV Cache Overhead)</label>
+            <div class="btn-group" id="ctx-btns"></div>
+          </div>
+
+          <div class="field">
+            <label>4. macOS GPU Wired Memory Cap</label>
+            <div class="btn-group" id="cap-btns"></div>
+          </div>
+        </div>
+
+        <div class="out-card" id="out-card">
+          <div class="out-top">
+            <div>
+              <div class="verdict-pill" id="v-pill">FITS CLEANLY</div>
+              <div class="spd-big" id="spd-val">45 <small>tok/s</small></div>
+            </div>
+            <div id="pip-box"></div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="m-box"><span>GPU POOL</span><strong id="m-gpu">24 GB</strong></div>
+            <div class="m-box"><span>TOTAL USED</span><strong id="m-used">19.5 GB</strong></div>
+            <div class="m-box"><span>BANDWIDTH</span><strong id="m-bw">120 GB/s</strong></div>
+          </div>
+
+          <div class="bar-wrap">
+            <div class="b-seg b-w" id="bar-w">Weights</div>
+            <div class="b-seg b-kv" id="bar-kv">KV</div>
+            <div class="b-seg b-os" id="bar-os">OS</div>
+          </div>
+          <div class="bar-note" id="bar-note"></div>
+          <div class="cmd-strip" id="cmd-strip"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Formula: tok/s &approx; (Memory Bandwidth GB/s &divide; Active Weights GB) &times; 0.8 &middot; OutlierOS</div>
+      <div><a href="../" style="color:var(--cyan)">109km.github.io/outlieros</a> &middot; <a href="/" style="color:var(--muted)">109km.github.io</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { renderMascotSVG } from './mascot.js';
+
+    const MACS = [
+      { id: 'm4_16', label: '16GB M4 ($599)', ram: 16, bw: 120, os: 3.0 },
+      { id: 'm4_24', label: '24GB M4', ram: 24, bw: 120, os: 3.5 },
+      { id: 'm4_32', label: '32GB M4', ram: 32, bw: 120, os: 4.0 },
+      { id: 'pro_48', label: '48GB M4 Pro', ram: 48, bw: 273, os: 4.5 },
+      { id: 'pro_64', label: '64GB M4 Pro', ram: 64, bw: 273, os: 5.0 },
+    ];
+    const MODELS = [
+      { id: '8b', label: '8B Dense (Llama 3.1 / Qwen3)', totalGb: 5.0, activeGb: 5.0, kvPer8k: 0.9, cmd: 'ollama run qwen3:8b' },
+      { id: '14b', label: '14B Dense (Qwen3 / Phi-4)', totalGb: 9.0, activeGb: 9.0, kvPer8k: 1.5, cmd: 'ollama run qwen3:14b' },
+      { id: '30b_moe', label: '30B MoE (Qwen3-30B-A3B · 3B Active!)', totalGb: 17.5, activeGb: 2.1, kvPer8k: 1.4, cmd: 'ollama run qwen3:30b-a3b' },
+      { id: '32b', label: '32B Dense Coder (Qwen2.5-Coder)', totalGb: 20.0, activeGb: 20.0, kvPer8k: 2.4, cmd: 'ollama run qwen2.5-coder:32b' },
+      { id: '70b', label: '70B Dense (Llama 3.3 70B Q4)', totalGb: 42.0, activeGb: 42.0, kvPer8k: 3.8, cmd: 'ollama run llama3.3:70b' },
+    ];
+    const CTXS = [
+      { id: 4, label: '4K Chat', mult: 0.5 },
+      { id: 8, label: '8K Standard', mult: 1.0 },
+      { id: 16, label: '16K Docs', mult: 2.0 },
+      { id: 32, label: '32K Code Repo', mult: 4.0 },
+    ];
+    const CAPS = [
+      { id: 0.75, label: 'Default macOS (75%)' },
+      { id: 0.85, label: 'sysctl Tuned (85% · 64GB Node)' },
+    ];
+
+    let selMac = MACS[2];    // 32GB M4 default (MoE sweet spot!)
+    let selMod = MODELS[2];  // 30B MoE default
+    let selCtx = CTXS[1];
+    let selCap = CAPS[0];
+
+    function makeBtns(containerId, items, getSel, setSel) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      for (const it of items) {
+        const b = document.createElement('button');
+        b.className = 'opt-btn' + (getSel() === it ? ' active' : '');
+        b.textContent = it.label;
+        b.onclick = () => { setSel(it); render(); };
+        box.appendChild(b);
+      }
+    }
+
+    function render() {
+      makeBtns('mac-btns', MACS, () => selMac, x => (selMac = x));
+      makeBtns('model-btns', MODELS, () => selMod, x => (selMod = x));
+      makeBtns('ctx-btns', CTXS, () => selCtx, x => (selCtx = x));
+      makeBtns('cap-btns', CAPS, () => selCap, x => (selCap = x));
+
+      const gpuCap = +(selMac.ram * selCap.id).toFixed(1);
+      const kvGb = +(selMod.kvPer8k * selCtx.mult).toFixed(1);
+      const aiUsed = +(selMod.totalGb + kvGb).toFixed(1);
+      const totalUsed = +(aiUsed + selMac.os).toFixed(1);
+
+      const fitsGpu = aiUsed <= gpuCap && totalUsed <= selMac.ram;
+      const tight = !fitsGpu && aiUsed <= selMac.ram * 0.92;
+      const rawTok = (selMac.bw / selMod.activeGb) * 0.8;
+      const speed = fitsGpu ? rawTok : (tight ? rawTok * 0.35 : 0.9);
+
+      const card = document.getElementById('out-card');
+      const pill = document.getElementById('v-pill');
+      card.className = 'out-card ' + (fitsGpu ? 'ok' : (tight ? 'tight' : 'fail'));
+      if (fitsGpu) {
+        pill.className = 'verdict-pill vp-ok';
+        pill.textContent = speed >= 20 ? '✓ FITS CLEANLY · BLAZING FAST' : (speed >= 9 ? '✓ FITS CLEANLY · USABLE' : '✓ FITS · BANDWIDTH LIMITED');
+      } else if (tight) {
+        pill.className = 'verdict-pill vp-tight';
+        pill.textContent = '⚠ TIGHT / PARTIAL SWAP RISK';
+      } else {
+        pill.className = 'verdict-pill vp-fail';
+        pill.textContent = '✗ HITS SSD SWAP CLIFF (< 1 tok/s)';
+      }
+
+      document.getElementById('spd-val').innerHTML = `${fitsGpu ? Math.round(speed) : speed.toFixed(1)} <small>tok/s</small>`;
+      document.getElementById('m-gpu').textContent = `${gpuCap} GB`;
+      document.getElementById('m-used').textContent = `${totalUsed} / ${selMac.ram} GB`;
+      document.getElementById('m-bw').textContent = `${selMac.bw} GB/s`;
+
+      const scale = Math.max(selMac.ram, totalUsed);
+      document.getElementById('bar-w').style.width = `${(selMod.totalGb / scale * 100).toFixed(1)}%`;
+      document.getElementById('bar-w').textContent = `${selMod.totalGb} GB`;
+      document.getElementById('bar-kv').style.width = `${(kvGb / scale * 100).toFixed(1)}%`;
+      document.getElementById('bar-kv').textContent = kvGb >= 1.5 ? `+${kvGb}G KV` : '';
+      document.getElementById('bar-os').style.width = `${(selMac.os / scale * 100).toFixed(1)}%`;
+      document.getElementById('bar-os').textContent = 'OS';
+
+      document.getElementById('bar-note').textContent =
+        `Weights ${selMod.totalGb} GB + ${selCtx.label} KV ${kvGb} GB + macOS ${selMac.os} GB = ${totalUsed} GB (Active per token: ${selMod.activeGb} GB).`;
+      document.getElementById('cmd-strip').textContent =
+        selCap.id > 0.75
+          ? `sudo sysctl iogpu.wired_limit_mb=${Math.round(gpuCap * 1024)} && ${selMod.cmd}`
+          : `${selMod.cmd}   # 100% offline · $0 API bills`;
+
+      document.getElementById('pip-box').innerHTML = renderMascotSVG({
+        pose: 'idle',
+        eyes: fitsGpu ? 'happy' : (tight ? 'wide' : 'wince'),
+        arms: fitsGpu && speed >= 20 ? 'up' : 'down',
+        prop: fitsGpu ? (speed >= 20 ? 'trophy' : 'check') : 'xred',
+        propPhase: 0.25,
+        facing: 1,
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
