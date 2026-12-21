@@ -58,20 +58,6 @@ meta = "WebGL2 · 4K AVIF · Live relighting & optics"
 cta = "Open experience"
 
 [[items]]
-title = "Meowkugyo · 猫猫木鱼"
-url = "https://109km.github.io/2026-DEC-AI-CODING/cat-mokugyo/"
-external = true
-featured = false
-category = "audio"
-categoryLabel = "Audio & Craft"
-year = "2026"
-image = "/images/projects/cat-mokugyo.jpg"
-alt = "Meowkugyo cozy 3D cat sanctuary with wooden fish and collectibles"
-summary = "Tap pitched wooden fish with seven cozy 3D cats, perform world songs in Band Mode, travel across twelve cultural scenes, and decorate your cat home."
-meta = "Three.js · Web Audio · Desktop & mobile"
-cta = "Open experience"
-
-[[items]]
 title = "GLAZE Cake Studio"
 url = "https://109km.github.io/2026-DEC-AI-CODING/glaze-cake/"
 external = true
