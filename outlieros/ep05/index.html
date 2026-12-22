@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Hardware vs. Cloud API Break-Even Calculator — OutlierOS Ep 05</title>
+  <meta name="description" content="Compare $599 Mac Mini M4, $2,000 NVIDIA GPU, $2,000 128GB AMD Strix Halo, and $4,000 128GB Mac Studio M4 Max against your real monthly Cloud AI spend." />
+  <link rel="icon" type="image/jpeg" href="../assets/outlieros_avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #13161d;
+      --panel-2: #191d27;
+      --border: rgba(241, 239, 233, 0.12);
+      --ink: #f1efe9;
+      --dim: rgba(241, 239, 233, 0.66);
+      --accent: #ff6b3d;
+      --cyan: #6ec2ff;
+      --green: #4ee09e;
+      --amber: #ffaa44;
+      --red: #ff5454;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(110, 194, 255, 0.10), transparent 38%),
+        radial-gradient(circle at 18% 12%, rgba(255, 107, 61, 0.10), transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 34px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .nav-links { display: flex; gap: 18px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--dim); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(28px, 4.4vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 12px; }
+    .sub { color: var(--dim); max-width: 720px; font-size: 16px; margin-bottom: 28px; }
+
+    .controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 22px;
+    }
+    .ctrl label {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    .ctrl label strong { color: var(--ink); font-size: 16px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 6px 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--dim); cursor: pointer; transition: 0.15s;
+    }
+    .chip:hover, .chip.active { border-color: var(--accent); color: var(--ink); background: rgba(255, 107, 61, 0.16); }
+    select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 13px;
+    }
+
+    .verdict {
+      background: linear-gradient(135deg, rgba(255, 107, 61, 0.12), rgba(110, 194, 255, 0.08));
+      border: 1px solid rgba(255, 107, 61, 0.45); border-radius: 14px; padding: 18px 22px; margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .verdict-title { font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+    .verdict-sub { color: var(--dim); font-size: 14px; }
+    .verdict-badge {
+      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 999px; background: rgba(78, 224, 158, 0.16);
+      border: 1px solid rgba(78, 224, 158, 0.5); color: var(--green);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+    }
+    .card.best { border-color: rgba(78, 224, 158, 0.6); box-shadow: 0 0 0 1px rgba(78, 224, 158, 0.2); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-name { font-weight: 700; font-size: 17px; }
+    .card-price { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; color: var(--accent); }
+    .spec-line { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); }
+    .status {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase; width: fit-content;
+    }
+    .status.ok { background: rgba(78, 224, 158, 0.15); color: var(--green); border: 1px solid rgba(78, 224, 158, 0.4); }
+    .status.slow { background: rgba(255, 170, 68, 0.15); color: var(--amber); border: 1px solid rgba(255, 170, 68, 0.4); }
+    .status.wall { background: rgba(255, 84, 84, 0.15); color: var(--red); border: 1px solid rgba(255, 84, 84, 0.4); }
+
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .m-label { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--dim); text-transform: uppercase; }
+    .m-val { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .bar-track { height: 7px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+
+    .footer {
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../">
+        <img src="../assets/outlieros_avatar.jpg" alt="OutlierOS" />
+        <span>OutlierOS <span style="color:var(--accent)">/ Ep 05</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../">Hub</a>
+        <a href="../ep04/">Ep 04 Mac Mini Calc</a>
+        <a href="../ep03/">Ep 03 Voice Lab</a>
+        <a href="https://www.youtube.com/@OutlierOS" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </nav>
+
+    <div class="eyebrow">Episode 05 Interactive Tool · Verified 2026 Hardware Physics</div>
+    <h1>Local AI Hardware vs. Cloud API<br />Break-Even &amp; Speed Calculator</h1>
+    <p class="sub">Plug in your real monthly Cloud AI spend and target model size to compare <strong>$599–$999 Mac Mini M4</strong>, <strong>$2,000 NVIDIA GPU</strong>, <strong>$2,000 128GB AMD Strix Halo</strong>, and <strong>$3,700 128GB Mac Studio M4 Max</strong>—including electricity and exact break-even months.</p>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label><span>Monthly Cloud API / Plan</span><strong id="spendOut">$200 / mo</strong></label>
+        <input id="spend" type="range" min="10" max="500" step="10" value="200" />
+        <div class="presets">
+          <button class="chip" data-spend="20">$20 Casual</button>
+          <button class="chip" data-spend="60">$60 Indie Dev</button>
+          <button class="chip active" data-spend="200">$200 Heavy Agent</button>
+          <button class="chip" data-spend="400">$400 Team</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label><span>Target Local AI Model (4-bit Q4)</span><strong id="modelMeta">17 GB · 2 GB active</strong></label>
+        <select id="model">
+          <option value="8b">8B Dense Q4 (5 GB total · 5 GB active)</option>
+          <option value="14b">14B Dense Q4 (9 GB total · 9 GB active)</option>
+          <option value="30b_moe" selected>30B-A3B MoE Q4 (17 GB total · 2 GB active)</option>
+          <option value="32b">32B Dense Coding Q4 (20 GB total · 20 GB active)</option>
+          <option value="70b">70B Dense Reasoning Q4 (42 GB total · 42 GB active)</option>
+          <option value="110b_moe">100B+ MoE Flagship Q4 (64 GB total · 10 GB active)</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label><span>Daily Heavy Load &amp; Power Rate</span><strong id="pwrOut">4 hrs/day · $0.16/kWh</strong></label>
+        <input id="hours" type="range" min="1" max="16" step="1" value="4" />
+        <div class="presets">
+          <button class="chip active" data-kwh="0.16">US Avg $0.16</button>
+          <button class="chip" data-kwh="0.30">CA / EU $0.30</button>
+          <button class="chip" data-kwh="0.10">Low $0.10</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictBox"></div>
+    <div class="grid" id="cards"></div>
+
+    <div class="footer">
+      <span>Speed estimate: tok/s ≈ (Real Bandwidth GB/s ÷ Active GB) × 0.80 · Plus KV-cache headroom (~2.5 GB)</span>
+      <span>OutlierOS · 100% Free &amp; Open · No Sign-Up</span>
+    </div>
+  </div>
+
+  <script>
+    const MODELS = {
+      '8b':       { name: '8B Dense Q4',       totalGB: 5,  activeGB: 5,  kvGB: 1.5 },
+      '14b':      { name: '14B Dense Q4',      totalGB: 9,  activeGB: 9,  kvGB: 2.0 },
+      '30b_moe':  { name: '30B-A3B MoE Q4',    totalGB: 17, activeGB: 2,  kvGB: 2.5 },
+      '32b':      { name: '32B Dense Q4',      totalGB: 20, activeGB: 20, kvGB: 3.0 },
+      '70b':      { name: '70B Dense Q4',      totalGB: 42, activeGB: 42, kvGB: 4.5 },
+      '110b_moe': { name: '100B+ MoE Q4',      totalGB: 64, activeGB: 10, kvGB: 5.5 },
+    };
+
+    const RIGS = [
+      { id: 'mini16', name: 'Mac Mini M4 (16 GB)',      price: 599,  vramGB: 12,  bw: 120,  realEff: 0.80, watts: 30,  prefill: 'Good',   note: 'Silent 30W entry box' },
+      { id: 'mini32', name: 'Mac Mini M4 (32 GB)',      price: 999,  vramGB: 24,  bw: 120,  realEff: 0.80, watts: 32,  prefill: 'Good',   note: '30B MoE sweet spot' },
+      { id: 'rtx3090',name: 'Used RTX 3090 Rig (24 GB)',price: 2000, vramGB: 24,  bw: 936,  realEff: 0.80, watts: 400, prefill: '5–10×',  note: 'Blistering CUDA speed; 24GB ceiling' },
+      { id: 'halo128',name: 'AMD Strix Halo (128 GB)',  price: 2000, vramGB: 96,  bw: 230,  realEff: 0.82, watts: 120, prefill: 'Solid',  note: 'Best GB-per-dollar (96 GB VGM)' },
+      { id: 'studio', name: 'Mac Studio M4 Max (128GB)',price: 3700, vramGB: 96,  bw: 546,  realEff: 0.80, watts: 95,  prefill: 'Fast',   note: '2.13× wider bus · silent 70B+' },
+    ];
+
+    let kwhRate = 0.16;
+    const spendEl = document.getElementById('spend');
+    const modelEl = document.getElementById('model');
+    const hoursEl = document.getElementById('hours');
+
+    function render() {
+      const spend = Number(spendEl.value);
+      const hrs = Number(hoursEl.value);
+      const mod = MODELS[modelEl.value];
+
+      document.getElementById('spendOut').textContent = `$${spend} / mo`;
+      document.getElementById('modelMeta').textContent = `${mod.totalGB} GB · ${mod.activeGB} GB active`;
+      document.getElementById('pwrOut').textContent = `${hrs} hrs/day · $${kwhRate.toFixed(2)}/kWh`;
+
+      const needGB = mod.totalGB + mod.kvGB;
+      const results = RIGS.map(r => {
+        const fits = needGB <= r.vramGB;
+        const tps = fits ? Math.min(140, (r.bw / mod.activeGB) * r.realEff) : 1.5;
+        const monthlyPower = (r.watts / 1000) * hrs * 30 * kwhRate;
+        const netSavings = spend - monthlyPower;
+        const months = netSavings > 0 ? r.price / netSavings : Infinity;
+        return { ...r, fits, tps, monthlyPower, months };
+      });
+
+      const viable = results.filter(r => r.fits && r.tps >= 9.0).sort((a, b) => a.months - b.months);
+      const best = viable[0] || results.filter(r => r.fits).sort((a, b) => b.tps - a.tps)[0];
+
+      const vBox = document.getElementById('verdictBox');
+      if (spend <= 30) {
+        vBox.innerHTML = `
+          <div>
+            <div class="verdict-title">Honest Verdict: Keep Paying Cloud APIs ($${spend}/mo)</div>
+            <div class="verdict-sub">At $${spend}/mo, even ${best ? best.name : 'local hardware'} takes <strong>${best ? Math.round(best.months) : '—'} months (${best ? (best.months/12).toFixed(1) : '—'} years)</strong> to break even. Only buy local here if offline privacy is non-negotiable.</div>
+          </div>
+          <div class="verdict-badge">CLOUD WINS ON COST</div>`;
+      } else if (best) {
+        vBox.innerHTML = `
+          <div>
+            <div class="verdict-title">Best Value Match: ${best.name} ($${best.price.toLocaleString()})</div>
+            <div class="verdict-sub">Runs <strong>${mod.name}</strong> cleanly at <strong>~${best.tps.toFixed(1)} tok/s</strong> and breaks even against $${spend}/mo cloud spend in <strong>${best.months.toFixed(1)} months (${(best.months/12).toFixed(1)} yrs)</strong> after electricity.</div>
+          </div>
+          <div class="verdict-badge">PAYBACK: ${best.months.toFixed(1)} MO</div>`;
+      }
+
+      const cards = document.getElementById('cards');
+      cards.innerHTML = results.map(r => {
+        const isBest = best && r.id === best.id && spend > 30;
+        const stCls = !r.fits ? 'wall' : r.tps >= 10 ? 'ok' : 'slow';
+        const stTxt = !r.fits ? `SPILL WALL (NEEDS ${needGB.toFixed(0)}GB > ${r.vramGB}GB)` : r.tps >= 10 ? 'FITS · FAST' : 'FITS · SLOW';
+        const barColor = !r.fits ? 'var(--red)' : r.months <= 12 ? 'var(--green)' : r.months <= 30 ? 'var(--amber)' : 'var(--red)';
+        const barPct = Math.min(100, (r.months / 120) * 100);
+        return `
+          <div class="card ${isBest ? 'best' : ''}">
+            <div class="card-top">
+              <div>
+                <div class="card-name">${r.name}</div>
+                <div class="spec-line">${r.bw} GB/s · ${r.vramGB} GB GPU · ${r.watts} W</div>
+              </div>
+              <div class="card-price">$${r.price.toLocaleString()}</div>
+            </div>
+            <span class="status ${stCls}">${stTxt}</span>
+            <div class="metrics">
+              <div>
+                <div class="m-label">Est. Speed</div>
+                <div class="m-val" style="color:${!r.fits ? 'var(--red)' : 'var(--ink)'}">${r.fits ? '~' + r.tps.toFixed(1) : '1–2'} <span style="font-size:12px;color:var(--dim)">tok/s</span></div>
+              </div>
+              <div>
+                <div class="m-label">Break-Even</div>
+                <div class="m-val" style="color:${barColor}">${isFinite(r.months) ? Math.round(r.months) + ' mo' : '∞'}</div>
+              </div>
+              <div>
+                <div class="m-label">Prefill</div>
+                <div class="m-val" style="font-size:15px">${r.prefill}</div>
+              </div>
+              <div>
+                <div class="m-label">Power / Mo</div>
+                <div class="m-val" style="font-size:15px">$${r.monthlyPower.toFixed(2)}</div>
+              </div>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${barPct}%;background:${barColor}"></div></div>
+            <div class="spec-line">${r.note} · ${isFinite(r.months) ? (r.months/12).toFixed(1) + ' yrs payback' : 'Power exceeds cloud cost'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    spendEl.addEventListener('input', () => {
+      document.querySelectorAll('[data-spend]').forEach(b => b.classList.toggle('active', Number(b.dataset.spend) === Number(spendEl.value)));
+      render();
+    });
+    hoursEl.addEventListener('input', render);
+    modelEl.addEventListener('change', render);
+    document.querySelectorAll('[data-spend]').forEach(btn => btn.addEventListener('click', () => {
+      spendEl.value = btn.dataset.spend;
+      document.querySelectorAll('[data-spend]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }));
+    document.querySelectorAll('[data-kwh]').forEach(btn => btn.addEventListener('click', () => {
+      kwhRate = Number(btn.dataset.kwh);
+      document.querySelectorAll('[data-kwh]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }));
+    render();
+  </script>
+</body>
+</html>
