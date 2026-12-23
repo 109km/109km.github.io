@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OutlierOS Ep 06 — Interactive AI Budget & Local vs. Cloud Planner ($0–$5,000)</title>
+  <style>
+    :root {
+      --bg: #0a0c12;
+      --surface: #12151f;
+      --surface2: #181c29;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f3f5f9;
+      --muted: #9aa3b5;
+      --gold: #e5a835;
+      --local: #2bc088;
+      --cloud: #4c8dff;
+      --burst: #ff6b3d;
+      --trap: #e8534b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 20% 0%, #151a2a 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 32px 20px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 28px;
+    }
+    .back {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+      padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px;
+      transition: border-color .15s, color .15s;
+    }
+    .back:hover { color: var(--text); border-color: rgba(255,255,255,0.28); }
+    .ep-pill {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); background: rgba(229, 168, 53, 0.12);
+      border: 1px solid rgba(229, 168, 53, 0.35); border-radius: 999px; padding: 6px 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.12; margin-bottom: 12px;
+    }
+    .lead { color: var(--muted); font-size: 16px; max-width: 780px; margin-bottom: 28px; }
+    .grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34);
+    }
+    .card + .card { margin-top: 18px; }
+    .section-label {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Budget Slider */
+    .budget-row {
+      display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px;
+    }
+    .budget-val {
+      font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .preset {
+      background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+      font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      transition: all .15s;
+    }
+    .preset:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+    .preset.active { background: rgba(229,168,53,0.16); border-color: var(--gold); color: var(--gold); }
+
+    input[type="range"] {
+      width: 100%; height: 8px; border-radius: 99px; background: #22283a;
+      outline: none; -webkit-appearance: none; appearance: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--gold); border: 3px solid #fffdf8; box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Segmented Toggle & Role Buttons */
+    .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .role-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .choice-btn {
+      text-align: left; background: var(--surface2); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 12px; cursor: pointer;
+      transition: all .15s;
+    }
+    .choice-btn:hover { border-color: rgba(255,255,255,0.25); }
+    .choice-btn.active {
+      background: rgba(76, 141, 255, 0.14); border-color: var(--cloud);
+      box-shadow: 0 0 0 1px rgba(76, 141, 255, 0.35);
+    }
+    .choice-btn .ct { font-size: 14px; font-weight: 700; display: block; }
+    .choice-btn .cs { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Weekly Tasks Checklist (Local vs Cloud Router!) */
+    .task-list { display: grid; gap: 9px; }
+    .task-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 14px; cursor: pointer; user-select: none; transition: border-color .15s;
+    }
+    .task-item:hover { border-color: rgba(255,255,255,0.24); }
+    .task-item.checked { border-color: rgba(255,255,255,0.22); background: #1c2131; }
+    .task-left { display: flex; align-items: center; gap: 10px; }
+    .chk {
+      width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900;
+      flex-shrink: 0;
+    }
+    .task-item.checked .chk { background: var(--local); border-color: var(--local); color: #091310; }
+    .task-name { font-size: 14px; font-weight: 600; }
+    .task-sub { font-size: 12px; color: var(--muted); display: block; }
+    .lane-badge {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .lane-local { background: rgba(43, 192, 136, 0.16); color: var(--local); border: 1px solid rgba(43,192,136,0.4); }
+    .lane-cloud { background: rgba(76, 141, 255, 0.16); color: var(--cloud); border: 1px solid rgba(76,141,255,0.4); }
+    .lane-burst { background: rgba(255, 107, 61, 0.16); color: var(--burst); border: 1px solid rgba(255,107,61,0.4); }
+
+    /* Stacked Isotype Allocation Bar */
+    .iso-bar {
+      display: flex; height: 22px; border-radius: 8px; overflow: hidden;
+      background: #1d2232; margin: 14px 0 16px; border: 1px solid var(--border);
+    }
+    .iso-seg { height: 100%; transition: width .25s ease; }
+
+    .alloc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 520px) { .alloc-grid { grid-template-columns: 1fr; } }
+    .stat-box {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .stat-k { font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    .stat-v { font-size: 26px; font-weight: 900; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .stat-d { font-size: 12px; color: var(--muted); }
+
+    .rec-block {
+      background: var(--surface2); border-left: 4px solid var(--gold);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .rec-block.local { border-left-color: var(--local); }
+    .rec-block.cloud { border-left-color: var(--cloud); }
+    .rec-block.burst { border-left-color: var(--burst); }
+    .rec-block.warn { border-left-color: var(--trap); background: rgba(232, 83, 75, 0.08); }
+    .rec-h { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .rec-p { font-size: 14px; color: #dbe2ef; }
+
+    .copy-btn {
+      width: 100%; margin-top: 12px; padding: 13px 18px; border-radius: 12px; border: none;
+      background: var(--gold); color: #161108; font-size: 14px; font-weight: 800; cursor: pointer;
+      transition: transform .1s, opacity .15s;
+    }
+    .copy-btn:hover { opacity: 0.92; }
+    .copy-btn:active { transform: scale(0.99); }
+
+    .footer {
+      margin-top: 34px; text-align: center; font-size: 13px; color: var(--muted);
+    }
+    .footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../">← OutlierOS Hub</a>
+      <span class="ep-pill">Episode 06 · Interactive Tool</span>
+    </div>
+
+    <h1>AI Budget &amp; Local vs. Cloud Planner</h1>
+    <p class="lead">
+      Set your 1-year AI budget ($0–$5,000), tell us whether you already own a computer, and check off your weekly tasks.
+      Get the exact split between <strong>Hardware</strong>, <strong>Cloud Subscriptions</strong>, <strong>API Bursts</strong>, and <strong>$0 Local Tools</strong>.
+    </p>
+
+    <div class="grid">
+      <!-- LEFT CONTROLS -->
+      <div>
+        <div class="card">
+          <div class="section-label">
+            <span>1. Total 1-Year AI Budget</span>
+            <span>Hardware + 12 Months of AI</span>
+          </div>
+          <div class="budget-row">
+            <div class="budget-val" id="budgetLabel">$1,000</div>
+            <div style="font-size:13px;color:var(--muted)" id="monthlyEq">≈ $83 / mo equivalent</div>
+          </div>
+          <div class="presets">
+            <button class="preset" data-val="300">$300</button>
+            <button class="preset active" data-val="1000">$1,000</button>
+            <button class="preset" data-val="2000">$2,000</button>
+            <button class="preset" data-val="3000">$3,000</button>
+            <button class="preset" data-val="5000">$5,000</button>
+          </div>
+          <input id="budgetSlider" type="range" min="0" max="5000" step="50" value="1000" />
+
+          <div class="section-label" style="margin-top:22px;">2. Do You Already Own a Solid 16GB+ Computer?</div>
+          <div class="toggle-group">
+            <button class="choice-btn active" id="ownNo">
+              <span class="ct">No — Need Hardware Too</span>
+              <span class="cs">Budget covers computer + AI plans</span>
+            </button>
+            <button class="choice-btn" id="ownYes">
+              <span class="ct">Yes — Keep My Current PC</span>
+              <span class="cs">Spend $0 on hardware, pocket the rest</span>
+            </button>
+          </div>
+
+          <div class="section-label" style="margin-top:22px;">3. Primary Role</div>
+          <div class="role-group" id="roleGroup">
+            <button class="choice-btn active" data-role="coder">
+              <span class="ct">Coder &amp; Builder</span>
+              <span class="cs">Repos, terminal agents, architecture</span>
+            </button>
+            <button class="choice-btn" data-role="student">
+              <span class="ct">Student &amp; Researcher</span>
+              <span class="cs">Portable laptop, papers, lectures</span>
+            </button>
+            <button class="choice-btn" data-role="creator">
+              <span class="ct">Solo Creator</span>
+              <span class="cs">Video, voiceover, scripts, thumbnails</span>
+            </button>
+            <button class="choice-btn" data-role="privacy">
+              <span class="ct">Privacy / Offline Pro</span>
+              <span class="cs">Sensitive files, legal/finance docs</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">
+            <span>4. Your Weekly AI Tasks (Auto-Routed)</span>
+            <span id="saasSavedBadge" style="color:var(--local);">$50/mo SaaS Replaced</span>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT LIVE BLUEPRINT -->
+      <div>
+        <div class="card">
+          <div class="section-label">
+            <span>Your Optimal 12-Month Blueprint</span>
+            <span id="tierTag" style="color:var(--gold);">60 / 40 HYBRID</span>
+          </div>
+
+          <div class="iso-bar" id="isoBar"></div>
+
+          <div class="alloc-grid">
+            <div class="stat-box">
+              <div class="stat-k" style="color:#c4cddb;">Hardware Compute</div>
+              <div class="stat-v" id="outHw">$599</div>
+              <div class="stat-d" id="outHwSub">16GB Mac Mini M4</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-k" style="color:var(--cloud);">Primary Cloud Plan</div>
+              <div class="stat-v" id="outCloud">$200</div>
+              <div class="stat-d" id="outCloudSub">Claude Pro Annual ($16.67/mo)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-k" style="color:var(--burst);">Pay-As-You-Go API</div>
+              <div class="stat-v" id="outApi">$200</div>
+              <div class="stat-d" id="outApiSub">Deadline &amp; rival-model bursts</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-k" style="color:var(--local);">Local Stack + Cash Kept</div>
+              <div class="stat-v" id="outSaved">$1</div>
+              <div class="stat-d" id="outSavedSub">+$50/mo SaaS saved locally</div>
+            </div>
+          </div>
+
+          <div class="rec-block">
+            <div class="rec-h" style="color:var(--gold);">Recommended Hardware</div>
+            <div class="rec-p" id="recHw"></div>
+          </div>
+          <div class="rec-block cloud">
+            <div class="rec-h" style="color:var(--cloud);">Cloud AI Plan + Burst Strategy</div>
+            <div class="rec-p" id="recCloud"></div>
+          </div>
+          <div class="rec-block local">
+            <div class="rec-h" style="color:var(--local);">Your $0/mo Local AI Lane</div>
+            <div class="rec-p" id="recLocal"></div>
+          </div>
+          <div class="rec-block warn">
+            <div class="rec-h" style="color:var(--trap);">What NOT to Waste Money On</div>
+            <div class="rec-p" id="recAvoid"></div>
+          </div>
+
+          <button class="copy-btn" id="copyPlan">Copy My Blueprint Summary</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built for <a href="https://www.youtube.com/@OutlierOS" target="_blank" rel="noopener">@OutlierOS</a> Episode 06 ·
+      Compare hardware speeds &amp; break-even math in our <a href="../ep05/">Ep 05 Hardware Calculator →</a>
+    </div>
+  </div>
+
+  <script>
+    const TASKS = [
+      { id: 'private', name: 'Private PDFs, tax & client docs', sub: 'Zero cloud upload · Ollama / LM Studio', lane: 'local', saas: 15, checked: true },
+      { id: 'audio',   name: 'Meeting transcription & voiceovers', sub: 'Local Whisper + Kokoro TTS ($0/mo)', lane: 'local', saas: 35, checked: true },
+      { id: 'boiler',  name: 'Log parsing, JSON & offline drafts', sub: 'Fast 8B–14B local utility models', lane: 'local', saas: 10, checked: true },
+      { id: 'coding',  name: 'Multi-file coding & architecture', sub: 'Frontier cloud reasoning beats tiny local weights', lane: 'cloud', saas: 0, checked: true },
+      { id: 'research',name: 'Deep web research & 100K+ specs', sub: 'Cloud long-context + live synthesis', lane: 'cloud', saas: 0, checked: true },
+      { id: 'media',   name: 'Hero images & AI video clips', sub: 'Pay-as-you-go API beats a $2,000+ GPU', lane: 'burst', saas: 0, checked: false },
+    ];
+
+    let state = { budget: 1000, ownPc: false, role: 'coder' };
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+    function renderTasks() {
+      const box = $('taskList');
+      box.innerHTML = '';
+      TASKS.forEach((tk) => {
+        const div = document.createElement('div');
+        div.className = 'task-item' + (tk.checked ? ' checked' : '');
+        const badgeCls = tk.lane === 'local' ? 'lane-local' : tk.lane === 'cloud' ? 'lane-cloud' : 'lane-burst';
+        const badgeTxt = tk.lane === 'local' ? 'LOCAL · $0/mo' : tk.lane === 'cloud' ? 'CLOUD · $20/mo' : 'API BURST';
+        div.innerHTML = `
+          <div class="task-left">
+            <span class="chk">${tk.checked ? '✓' : ''}</span>
+            <div>
+              <span class="task-name">${tk.name}</span>
+              <span class="task-sub">${tk.sub}</span>
+            </div>
+          </div>
+          <span class="lane-badge ${badgeCls}">${badgeTxt}</span>
+        `;
+        div.onclick = () => { tk.checked = !tk.checked; renderTasks(); update(); };
+        box.appendChild(div);
+      });
+    }
+
+    function computePlan() {
+      const { budget, ownPc, role } = state;
+      const checkedLocal = TASKS.filter(t => t.checked && t.lane === 'local');
+      const checkedCloud = TASKS.filter(t => t.checked && t.lane === 'cloud');
+      const checkedBurst = TASKS.filter(t => t.checked && t.lane === 'burst');
+      const saasSaved = checkedLocal.reduce((a, b) => a + b.saas, 0);
+
+      let hw = 0, hwName = 'Keep current computer ($0)', hwDesc = 'You already own a capable machine — skip hardware completely and put 100% of your active spend into frontier intelligence + free local utilities.';
+      let cloud = 0, cloudName = 'Free tiers ($0/yr)', cloudDesc = 'Use free tiers of ChatGPT / Claude / Gemini alongside local models.';
+      let api = 0, apiName = '$0 API pool';
+      let tier = 'STARTER STACK';
+      let avoid = 'Never stack ChatGPT Plus + Claude Pro + Gemini Pro + Cursor Premium ($90/mo = $1,080/yr). Pick ONE primary plan.';
+
+      if (budget < 200) {
+        tier = '$0–$150 ULTRA-LEAN';
+        cloud = 0;
+        api = Math.min(budget, 60);
+        apiName = api > 0 ? 'Pay-as-you-go frontier bursts' : 'Free web tiers only';
+        cloudDesc = 'At this budget, skip monthly subscriptions — use free tiers plus small pay-as-you-go API top-ups only for hard coding or research.';
+      } else if (ownPc || budget < 700) {
+        tier = ownPc ? 'EXISTING-PC SMART SAVE' : 'UNDER-$700 CLOUD-FIRST';
+        if (role === 'coder') {
+          cloud = 200; cloudName = 'Claude Pro Annual ($200/yr)';
+          cloudDesc = 'Claude Pro annual (~$16.67/mo) gives daily frontier reasoning + Claude Code in your terminal. Add pay-as-you-go OpenAI/Gemini API bursts only on heavy deadline days.';
+        } else if (role === 'student') {
+          cloud = 240; cloudName = 'Gemini AI Pro or ChatGPT Plus ($240/yr)';
+          cloudDesc = 'Gemini AI Pro ($19.99/mo) bundles 2TB storage + Workspace + deep research, or pick ChatGPT Plus ($20/mo) for all-around voice & study.';
+        } else if (role === 'creator') {
+          cloud = 240; cloudName = 'ChatGPT Plus ($240/yr)';
+          cloudDesc = 'ChatGPT Plus handles scripting, vision critique, and ideation, paired with pay-as-you-go image/video API credits only when you need hero assets.';
+        } else {
+          cloud = 200; cloudName = '1 Private-Opt-Out Plan ($200/yr)';
+          cloudDesc = 'Keep all sensitive documents strictly on your local disk; use a single $20/mo frontier plan strictly for sanitized, non-sensitive reasoning.';
+        }
+        api = Math.min(Math.max(0, budget - cloud), budget >= 1000 ? 240 : 120);
+        apiName = api > 0 ? 'Pay-as-you-go multi-model bursts' : 'No extra API needed';
+        if (!ownPc && budget < 700) {
+          hwDesc = 'Under $700, buying a cheap new laptop leaves nothing for AI — keep your current device until you can hit $500–$599 for a 16GB Mac Mini or refurb laptop.';
+        }
+      } else if (budget < 1700) {
+        tier = '60 / 40 HYBRID ($1,000 SWEET SPOT)';
+        if (role === 'student') {
+          hw = 550; hwName = 'Refurb 16GB Laptop ($550)';
+          hwDesc = 'Grab a clean refurbished 16GB Apple Silicon or Ryzen laptop ($500–$550). Quiet battery life + 16GB RAM beats a loud, hot 8GB VRAM gaming laptop when heavy thinking lives in the cloud.';
+          cloud = 240; cloudName = 'Gemini AI Pro / ChatGPT Plus ($240/yr)';
+          cloudDesc = 'Pick ONE $20/mo plan (Gemini AI Pro for 2TB + Workspace, or ChatGPT Plus for research & voice). Never pay for both.';
+          api = Math.min(Math.max(0, budget - hw - cloud), 60);
+          apiName = 'Light API burst buffer';
+        } else if (role === 'coder') {
+          hw = 599; hwName = 'Mac Mini M4 16GB ($599)';
+          hwDesc = 'The $599 base 16GB Mac Mini M4 (~$500 refurb) is the desk king: active fan cooling (zero throttling), silent 30W draw, and fast unified memory for local utilities.';
+          cloud = 200; cloudName = 'Claude Pro Annual ($200/yr)';
+          cloudDesc = 'Claude Pro annual gives daily frontier coding + Claude Code. Use your API burst pool to call GPT or Gemini for cross-checks and 100K+ specs without paying $100–$200/mo.';
+          api = Math.min(Math.max(0, budget - hw - cloud), 200);
+          apiName = 'Multi-model API burst pool';
+        } else if (role === 'creator') {
+          hw = 599; hwName = 'Mac Mini M4 16GB ($599)';
+          hwDesc = 'Mac Mini M4 dedicated ProRes & H.265 hardware media engines crush budget Windows PCs in video timeline scrubbing and exports.';
+          cloud = 240; cloudName = 'ChatGPT Plus ($240/yr)';
+          cloudDesc = 'ChatGPT Plus for scripts, vision critique & ideation + pay-as-you-go image/video generation credits only for hero shots.';
+          api = Math.min(Math.max(0, budget - hw - cloud), 160);
+          apiName = 'Hero image/video API credits';
+        } else {
+          hw = 599; hwName = 'Mac Mini M4 16GB ($599)';
+          hwDesc = 'Base 16GB Mac Mini M4 runs 8B–14B local models, Whisper, and private folder RAG completely offline with zero cloud upload.';
+          cloud = 200; cloudName = '1 Minimal Cloud Plan ($200/yr)';
+          cloudDesc = 'Use one frontier plan exclusively for non-sensitive public research; keep all private records strictly inside your local desk lane.';
+          api = Math.min(Math.max(0, budget - hw - cloud), 100);
+          apiName = 'Optional zero-retention API';
+        }
+        avoid = 'Skip $900–$1,000 gaming laptops with 8GB VRAM (loud, tiny local model cap, $0 left for cloud) AND skip $100–$200/mo Max/Ultra tiers.';
+      } else if (budget < 3200) {
+        tier = '$2,000+ 32GB LOCAL MoE + CLOUD';
+        hw = role === 'student' ? 1199 : 1199;
+        hwName = role === 'student' ? 'MacBook Air/Pro 24–32GB ($1,199)' : '32GB Mac Mini M4 ($1,199) or 24GB Rig';
+        hwDesc = role === 'student'
+          ? 'At $2,000+, step up to a 24GB–32GB Apple Silicon laptop — enough RAM to run fast 30B Mixture-of-Experts local models offline alongside 12+ hours of battery.'
+          : 'Step up to 32GB unified memory (~$999–$1,199 Mac Mini M4 32GB). That unlocks 30B-A3B MoE local coding models at 45+ tok/s while still leaving ample budget for frontier cloud!';
+        cloud = role === 'coder' ? 200 : 240;
+        cloudName = role === 'coder' ? 'Claude Pro Annual ($200/yr)' : 'ChatGPT Plus / Gemini Pro ($240/yr)';
+        api = Math.min(Math.max(0, budget - hw - cloud), 400);
+        apiName = 'Heavy multi-model API pool';
+        cloudDesc = 'Combine 32GB local 30B MoE speed for daily tasks with one flagship $20/mo plan + a generous multi-model API burst pool for flagship reasoning.';
+        avoid = 'Don’t jump straight to a $200/mo Ultra plan unless you consistently hit daily rate limits — pay-as-you-go API bursts stay much cheaper.';
+      } else {
+        tier = '$3,500+ PRO UNIFIED LAB';
+        hw = 2000;
+        hwName = '128GB Strix Halo ($2K) or 64GB Mac Studio';
+        hwDesc = 'At $3,200+, you can afford a serious 64GB–128GB unified memory box (see Ep 5) to run 70B+ and 100B+ MoE models privately at home while keeping frontier cloud for web/media bursts.';
+        cloud = 240;
+        cloudName = '1–2 Frontier Plans ($240/yr)';
+        api = Math.min(Math.max(0, budget - hw - cloud), 600);
+        apiName = 'Pro API & agent credit pool';
+        cloudDesc = 'Use your massive local box for private 70B reasoning & batch pipelines, backed by frontier cloud APIs whenever new SOTA models drop.';
+        avoid = 'Check Ep 5 break-even math first: even at $4,000, don’t buy hardware purely to “save” a $20/mo subscription (that takes 16.7 years to break even!).';
+      }
+
+      const spent = hw + cloud + api;
+      const kept = Math.max(0, budget - spent);
+
+      const localList = checkedLocal.length
+        ? checkedLocal.map(t => t.name.split(',')[0]).join(' · ')
+        : 'Whisper transcription · Kokoro voice · Private PDF search';
+
+      return {
+        hw, hwName, hwDesc, cloud, cloudName, cloudDesc,
+        api, apiName, kept, spent, tier, avoid, saasSaved,
+        localDesc: `Run these on your desk for $0/mo forever: ${localList}. Replaces roughly $${saasSaved}/month ($${saasSaved * 12}/yr) in single-purpose cloud apps.`,
+        cloudTasks: checkedCloud.map(t => t.name),
+        burstTasks: checkedBurst.map(t => t.name),
+      };
+    }
+
+    function update() {
+      const p = computePlan();
+      $('budgetLabel').textContent = fmt(state.budget);
+      $('monthlyEq').textContent = `≈ ${fmt(state.budget / 12)} / mo equivalent`;
+      $('tierTag').textContent = p.tier;
+      $('saasSavedBadge').textContent = `$${p.saasSaved}/mo SaaS Replaced`;
+
+      $('outHw').textContent = fmt(p.hw);
+      $('outHwSub').textContent = p.hwName;
+      $('outCloud').textContent = fmt(p.cloud);
+      $('outCloudSub').textContent = p.cloudName;
+      $('outApi').textContent = fmt(p.api);
+      $('outApiSub').textContent = p.apiName;
+      $('outSaved').textContent = fmt(p.kept);
+      $('outSavedSub').textContent = `Cash kept · +$${p.saasSaved}/mo saved locally`;
+
+      $('recHw').textContent = p.hwDesc;
+      $('recCloud').textContent = p.cloudDesc;
+      $('recLocal').textContent = p.localDesc;
+      $('recAvoid').textContent = p.avoid;
+
+      // Stacked Isotype Bar
+      const denom = Math.max(1, state.budget);
+      const segs = [
+        { pct: (p.hw / denom) * 100, col: '#7a869a' },
+        { pct: (p.cloud / denom) * 100, col: '#4c8dff' },
+        { pct: (p.api / denom) * 100, col: '#ff6b3d' },
+        { pct: (p.kept / denom) * 100, col: '#2bc088' },
+      ];
+      $('isoBar').innerHTML = segs.map(s => `<div class="iso-seg" style="width:${s.pct.toFixed(1)}%;background:${s.col}"></div>`).join('');
+
+      document.querySelectorAll('.preset').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.val) === state.budget);
+      });
+    }
+
+    $('budgetSlider').addEventListener('input', (e) => {
+      state.budget = Number(e.target.value);
+      update();
+    });
+    document.querySelectorAll('.preset').forEach(b => {
+      b.addEventListener('click', () => {
+        state.budget = Number(b.dataset.val);
+        $('budgetSlider').value = state.budget;
+        update();
+      });
+    });
+    $('ownNo').addEventListener('click', () => {
+      state.ownPc = false;
+      $('ownNo').classList.add('active'); $('ownYes').classList.remove('active');
+      update();
+    });
+    $('ownYes').addEventListener('click', () => {
+      state.ownPc = true;
+      $('ownYes').classList.add('active'); $('ownNo').classList.remove('active');
+      update();
+    });
+    document.querySelectorAll('#roleGroup .choice-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.role = b.dataset.role;
+        document.querySelectorAll('#roleGroup .choice-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        update();
+      });
+    });
+    $('copyPlan').addEventListener('click', () => {
+      const p = computePlan();
+      const txt = `OutlierOS AI Blueprint (${fmt(state.budget)}/yr · ${state.role.toUpperCase()}):\n` +
+        `- Hardware: ${fmt(p.hw)} (${p.hwName})\n` +
+        `- Cloud Plan: ${fmt(p.cloud)} (${p.cloudName})\n` +
+        `- API Burst Pool: ${fmt(p.api)} (${p.apiName})\n` +
+        `- Cash Kept: ${fmt(p.kept)} | Local SaaS Saved: ~$${p.saasSaved}/mo\n` +
+        `Interactive planner: https://109km.github.io/outlieros/ep06/`;
+      navigator.clipboard?.writeText(txt);
+      $('copyPlan').textContent = 'Copied Blueprint to Clipboard ✓';
+      setTimeout(() => { $('copyPlan').textContent = 'Copy My Blueprint Summary'; }, 1800);
+    });
+
+    renderTasks();
+    update();
+  </script>
+</body>
+</html>
