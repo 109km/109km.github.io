@@ -17,7 +17,7 @@ cta = "Open OutlierOS"
 
 [[items]]
 title = "Social Media Audit Skill"
-url = "/social-media-audit/"
+url = "/skills/social-media-audit/"
 external = false
 featured = false
 category = "skill"

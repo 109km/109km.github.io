@@ -967,6 +967,186 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   Skills Hub (/skills/)
+   -------------------------------------------------------------------------- */
+
+.skills-inline-link {
+  color: var(--ink-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.skills-inline-link:hover {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-text);
+}
+
+.skills-install-band {
+  padding: 24px 0 6px;
+}
+
+.skills-install-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+}
+
+.skills-install-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.skills-install-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.skills-install-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.skills-install-hint code,
+.skills-spec-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.skills-cmd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 6px;
+  background-color: var(--ink-primary);
+  color: #f7f7f4;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.skills-cmd-bar--card {
+  margin: 4px 0 2px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline);
+}
+
+.skills-cmd-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.skills-cmd-code::-webkit-scrollbar {
+  display: none;
+}
+
+.skills-copy-btn {
+  appearance: none;
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.skills-copy-btn:hover {
+  background-color: var(--accent-fill);
+  border-color: var(--accent-fill);
+}
+
+.skills-cmd-bar--card .skills-copy-btn {
+  border-color: var(--hairline-strong);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+}
+
+.skills-cmd-bar--card .skills-copy-btn:hover {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.skills-copy-btn.is-copied {
+  background-color: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: #ffffff;
+}
+
+.skill-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.skill-slug {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink-primary);
+}
+
+.skill-category {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.skill-status {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.skill-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.skill-secondary-link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 160ms var(--ease-out);
+}
+
+.skill-secondary-link:hover {
+  color: var(--ink-primary);
+}
+
+.skills-spec-row {
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+}
+
+.skill-card .project-body {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
    Site Footer
    -------------------------------------------------------------------------- */
 
