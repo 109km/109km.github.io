@@ -1,4 +1,5 @@
 {{- $isPosts := or (eq .Section "posts") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $isSkills := eq .Section "skills" -}}
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand-wordmark" href="{{ "/" | relURL }}">
@@ -6,6 +7,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Projects</a>
+      <a href="{{ "/skills/" | relURL }}"{{ if $isSkills }} aria-current="page"{{ end }}>Skills</a>
       <a href="{{ "/posts/" | relURL }}"{{ if $isPosts }} aria-current="page"{{ end }}>Posts</a>
       <a href="https://github.com/109km" target="_blank" rel="noreferrer">GitHub</a>
     </nav>

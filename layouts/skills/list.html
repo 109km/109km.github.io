@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+{{ partial "head.html" . }}
+
+<body>
+  {{ partial "header.html" . }}
+
+  {{- $skillsData := site.Data.skills -}}
+  {{- $skills := $skillsData.items -}}
+  {{- $totalSkills := len $skills -}}
+
+  {{- $categories := slice -}}
+  {{- $seenCats := dict -}}
+  {{- range $skills -}}
+    {{- if not (index $seenCats .category) -}}
+      {{- $seenCats = merge $seenCats (dict .category true) -}}
+      {{- $categories = $categories | append (dict "slug" .category "label" .categoryLabel) -}}
+    {{- end -}}
+  {{- end -}}
+
+  <main>
+    <section class="masthead">
+      <div class="container masthead-grid">
+        <h1 class="masthead-title">Agent Skills</h1>
+        <p class="masthead-summary">
+          Open-source modular skills from <a class="skills-inline-link" href="{{ $skillsData.repo }}" target="_blank" rel="noreferrer">109km/skills</a> — installable in one command across {{ delimit $skillsData.agents ", " }}.
+        </p>
+      </div>
+    </section>
+
+    <section class="skills-install-band" aria-label="Quick install">
+      <div class="container">
+        <div class="skills-install-shell">
+          <div class="skills-install-copy">
+            <span class="skills-install-label">Install from monorepo</span>
+            <p class="skills-install-hint">Browse and add any skill from <code>109km/skills</code> directly into your coding agent.</p>
+          </div>
+          <div class="skills-cmd-bar">
+            <code class="skills-cmd-code">{{ $skillsData.installAll }}</code>
+            <button type="button" class="skills-copy-btn" data-copy="{{ $skillsData.installAll }}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section skills-catalog-section" aria-label="All skills">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="segmented-control" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-tab" role="tab" aria-selected="true" data-skill-filter="all">
+              All <span class="filter-tab-count">{{ $totalSkills }}</span>
+            </button>
+            {{- range $categories -}}
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="{{ .slug }}">
+              {{ .label }}
+            </button>
+            {{- end -}}
+          </div>
+          <p class="filter-status" id="skills-status" aria-live="polite">
+            Showing {{ $totalSkills }} {{ if eq $totalSkills 1 }}skill{{ else }}skills{{ end }}
+          </p>
+        </div>
+
+        <div class="projects-grid skills-grid" id="skills-grid">
+          {{- range $index, $skill := $skills -}}
+          <article class="project-card skill-card{{ if eq $totalSkills 1 }} is-featured{{ end }}" data-skill-cat="{{ $skill.category }}">
+            <a class="project-media-link" href="{{ $skill.url }}" aria-label="Open {{ $skill.title }} exhibition">
+              <img
+                class="project-media"
+                src="{{ $skill.image | relURL }}"
+                alt="{{ $skill.alt }}"
+                width="1280"
+                height="720"
+                {{ if gt $index 2 }}loading="lazy"{{ end }}
+              />
+            </a>
+
+            <div class="project-body">
+              <div class="skill-eyebrow">
+                <span class="skill-slug">{{ $skill.slug }}</span>
+                <span class="skill-category">{{ $skill.categoryLabel }}</span>
+                {{- if $skill.status -}}
+                <span class="skill-status">{{ $skill.status }}</span>
+                {{- end -}}
+              </div>
+
+              <h2 class="project-title">
+                <a href="{{ $skill.url }}">{{ $skill.title }}</a>
+              </h2>
+
+              <p class="project-desc">{{ $skill.summary }}</p>
+
+              <div class="skills-cmd-bar skills-cmd-bar--card">
+                <code class="skills-cmd-code">{{ $skill.installCmd }}</code>
+                <button type="button" class="skills-copy-btn" data-copy="{{ $skill.installCmd }}">Copy</button>
+              </div>
+
+              <div class="project-foot">
+                <span class="project-meta">{{ $skill.meta }}</span>
+                <div class="skill-card-actions">
+                  <a class="skill-secondary-link" href="{{ $skill.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                  <a class="project-link" href="{{ $skill.url }}">
+                    {{ or $skill.cta "Open exhibition" }} <span class="arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+          {{- end -}}
+        </div>
+      </div>
+    </section>
+
+    <section class="writing-bridge" aria-labelledby="skills-repo-heading">
+      <div class="container writing-bridge-grid">
+        <div class="writing-intro">
+          <h2 class="section-heading" id="skills-repo-heading">Open-Source Monorepo</h2>
+          <p>
+            Every skill lives inside a single clean repository with self-contained scripts, reference rubrics, and MIT licensing.
+          </p>
+          <a class="text-cta" href="{{ $skillsData.repo }}" target="_blank" rel="noreferrer">
+            Explore 109km/skills on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <ul class="compact-post-list">
+          <li class="compact-post-row skills-spec-row">
+            <span class="compact-post-date">List</span>
+            <code class="skills-spec-code">npx skills add 109km/skills --list</code>
+            <span class="compact-post-cat">Discover available skills</span>
+          </li>
+          <li class="compact-post-row skills-spec-row">
+            <span class="compact-post-date">Install</span>
+            <code class="skills-spec-code">npx skills add 109km/skills --skill &lt;name&gt;</code>
+            <span class="compact-post-cat">Add one skill</span>
+          </li>
+          <li class="compact-post-row skills-spec-row">
+            <span class="compact-post-date">Agents</span>
+            <span class="compact-post-title">{{ delimit $skillsData.agents " · " }}</span>
+            <span class="compact-post-cat">Agent Skills spec</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".filter-tab[data-skill-filter]"));
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#skills-grid .skill-card"));
+      var status = document.getElementById("skills-status");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var cat = tab.getAttribute("data-skill-filter");
+          var visible = 0;
+
+          tabs.forEach(function (item) {
+            item.setAttribute("aria-selected", String(item === tab));
+          });
+
+          cards.forEach(function (card) {
+            var match = cat === "all" || card.getAttribute("data-skill-cat") === cat;
+            card.hidden = !match;
+            if (match) visible += 1;
+          });
+
+          if (status) {
+            status.textContent = "Showing " + visible + (visible === 1 ? " skill" : " skills");
+          }
+        });
+      });
+
+      var copyButtons = Array.prototype.slice.call(document.querySelectorAll(".skills-copy-btn[data-copy]"));
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!text || !navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            var prev = btn.textContent;
+            btn.textContent = "Copied";
+            btn.classList.add("is-copied");
+            window.setTimeout(function () {
+              btn.textContent = prev;
+              btn.classList.remove("is-copied");
+            }, 1600);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
