@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Media Audit · Exhibition &amp; Open-Source Agent Skill — 109km</title>
+  <meta name="description" content="Interactive exhibition for the Social Media Audit open-source Agent Skill: 10 visual 4-page PDF themes, code-verified X (Dec 2026) algorithm rubric, and extensible multi-platform adapters." />
+  <link rel="icon" href="/images/default_avatar.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F7F2;
+      --paper: #FFFFFF;
+      --ink: #0D0D0D;
+      --ink2: #2D2D2A;
+      --muted: #5C5C56;
+      --yellow: #FFE500;
+      --cobalt: #2D5BFF;
+      --coral: #FF3366;
+      --green: #00A86B;
+      --hair: #E4E2D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(248, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px;
+    }
+    .brand-wordmark {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.03em;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .brand-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt);
+      display: inline-block; margin-top: 6px;
+    }
+    .site-nav { display: flex; gap: 22px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+    .site-nav a:hover { color: var(--ink); }
+
+    /* Hero Exhibition Banner */
+    .hero {
+      padding: 50px 0 46px;
+      background-image: radial-gradient(#D5D2C6 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 38px; align-items: center;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--yellow); border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 4px 12px; font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1.04;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 1.02rem; color: var(--ink2); max-width: 560px; margin-bottom: 22px;
+    }
+    .install-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--ink); color: var(--yellow);
+      border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--cobalt);
+      padding: 12px 14px; font-family: "JetBrains Mono", monospace;
+      font-size: 0.88rem; margin-bottom: 18px;
+    }
+    .install-bar code { overflow-x: auto; white-space: nowrap; }
+    .copy-btn {
+      background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 700;
+      padding: 6px 12px; cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:active { transform: translate(1px, 1px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 17px; font-weight: 700; font-size: 0.88rem;
+      border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-primary { background: var(--cobalt); color: #FFFFFF; }
+    .btn-secondary { background: #FFFFFF; color: var(--ink); }
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px;
+    }
+    .stat-box {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); padding: 10px 12px;
+    }
+    .stat-v { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
+    .stat-l { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+
+    .hero-frame {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 9px 9px 0 var(--ink); padding: 10px;
+      cursor: zoom-in; position: relative;
+    }
+    .hero-frame img { width: 100%; height: auto; display: block; border: 1px solid #E5E5E0; }
+    .zoom-hint {
+      position: absolute; bottom: 18px; right: 18px;
+      background: var(--ink); color: var(--yellow);
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700;
+      padding: 4px 9px; letter-spacing: 0.06em;
+    }
+
+    /* Sections */
+    section.block { padding: 54px 0; border-top: 2px solid var(--ink); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em; color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+    h2 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; letter-spacing: -0.025em; }
+    .sec-desc { color: var(--muted); font-size: 0.94rem; max-width: 540px; }
+
+    /* Interactive 10-Theme Museum Wall + Stage */
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .theme-pill {
+      background: #FFFFFF; color: var(--ink); border: 2px solid var(--ink);
+      padding: 6px 11px; font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .theme-pill.active {
+      background: var(--ink); color: var(--yellow);
+      box-shadow: 3px 3px 0 var(--cobalt);
+    }
+    .swatch {
+      width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.4);
+      display: inline-block;
+    }
+    .stage-grid {
+      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 26px; align-items: start;
+      margin-bottom: 24px;
+    }
+    .stage-canvas {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink); padding: 12px; cursor: zoom-in; position: relative;
+    }
+    .stage-canvas img { width: 100%; height: auto; display: block; }
+    .stage-info {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink); padding: 24px;
+    }
+    .stage-badge {
+      display: inline-block; background: var(--ink); color: var(--yellow);
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 9px; margin-bottom: 10px;
+    }
+    .stage-info h3 { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
+    .stage-info p { color: var(--ink2); font-size: 0.94rem; margin-bottom: 16px; }
+    .cmd-box {
+      background: #111318; color: #E2E8F0; padding: 12px 14px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      border: 2px solid var(--ink); overflow-x: auto; margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .cmd-box .hl { color: var(--yellow); font-weight: 700; }
+    .feature-list { list-style: none; display: grid; gap: 10px; font-size: 0.88rem; }
+    .feature-list li { display: flex; gap: 9px; align-items: flex-start; }
+    .feature-list .dot {
+      width: 8px; height: 8px; margin-top: 6px; flex-shrink: 0;
+      background: var(--cobalt); border: 1px solid var(--ink);
+    }
+
+    /* 10-Theme Contact Sheet Wall */
+    .contact-sheet {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    }
+    .thumb-card {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); padding: 6px;
+      cursor: pointer; text-align: left; transition: transform 0.12s ease;
+    }
+    .thumb-card:hover { transform: translate(-2px, -2px); }
+    .thumb-card.active {
+      background: var(--yellow); box-shadow: 4px 4px 0 var(--cobalt);
+    }
+    .thumb-card img { width: 100%; height: auto; display: block; border: 1px solid #D4D4CE; margin-bottom: 6px; }
+    .thumb-lbl {
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* 4-Page Walkthrough */
+    .pages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .page-tile {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); padding: 12px; cursor: zoom-in;
+      transition: transform 0.12s ease;
+    }
+    .page-tile:hover { transform: translate(-2px, -2px); }
+    .page-tile img { width: 100%; height: auto; display: block; border: 1px solid #D4D4CE; margin-bottom: 10px; }
+    .page-tile .pnum {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      font-weight: 700; color: var(--cobalt); margin-bottom: 3px;
+    }
+    .page-tile h4 { font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
+    .page-tile p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Code-Verified 10 Checks Grid */
+    .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .rule-item {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); padding: 14px 16px;
+      display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+    }
+    .rule-num {
+      background: var(--ink); color: var(--yellow);
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 700;
+      text-align: center; padding: 4px 0;
+    }
+    .rule-item h4 { font-size: 0.94rem; font-weight: 800; margin-bottom: 3px; }
+    .rule-item p { font-size: 0.82rem; color: var(--ink2); }
+
+    /* Platform Adapters */
+    .adapters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .adapter-card {
+      background: #FFFFFF; border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); padding: 18px;
+    }
+    .adapter-card.live { background: #FFFDF0; }
+    .status-tag {
+      display: inline-block; font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem; font-weight: 700; padding: 2px 8px;
+      border: 1.5px solid var(--ink); margin-bottom: 10px; text-transform: uppercase;
+    }
+    .status-tag.live { background: var(--green); color: #FFFFFF; }
+    .status-tag.next { background: #ECEBE4; color: var(--ink); }
+    .adapter-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .adapter-card p { font-size: 0.86rem; color: var(--ink2); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(13, 13, 13, 0.9);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 780px; width: 100%; max-height: 92vh;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .lightbox-inner img {
+      max-height: 82vh; width: auto; max-width: 100%;
+      border: 3px solid var(--yellow); background: #FFFFFF;
+    }
+    .lightbox-bar {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      color: #FFFFFF; font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+    }
+    .lb-btn {
+      background: var(--yellow); color: var(--ink); border: 2px solid var(--ink);
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem; font-weight: 700;
+      padding: 5px 12px; cursor: pointer;
+    }
+
+    footer {
+      border-top: 2px solid var(--ink); padding: 28px 0;
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--muted);
+    }
+    .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .stage-grid, .rules-grid { grid-template-columns: 1fr; }
+      .adapters-grid { grid-template-columns: 1fr; }
+      .contact-sheet { grid-template-columns: repeat(2, 1fr); }
+      .pages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .pages-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-wordmark" href="/">109km<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="site-nav">
+        <a href="/">Projects</a>
+        <a href="#themes">10 Themes</a>
+        <a href="#walkthrough">4-Page PDF</a>
+        <a href="#rubric">Algorithm</a>
+        <a href="https://github.com/109km/social-media-audit" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Skill Exhibition · Open-Source Agent Skill</span>
+          <h1>Social Media Audit</h1>
+          <p class="hero-sub">
+            An extensible multi-platform Agent Skill that inspects social accounts against real ranking mechanics and renders a <strong>4-page A4 visual PDF report</strong> with inline vector SVG charts across <strong>10 curated design themes</strong>. Ships with a code-verified <strong>X (Twitter)</strong> adapter grounded in <code>xai-org/x-algorithm</code> (Dec 2026).
+          </p>
+
+          <div class="install-bar">
+            <code id="install-cmd">npx skills add 109km/social-media-audit</code>
+            <button class="copy-btn" id="copy-btn" type="button">COPY</button>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/109km/social-media-audit" target="_blank" rel="noreferrer">
+              GitHub Repo &rarr;
+            </a>
+            <a class="btn btn-secondary" href="./sample-report-style-h.pdf" target="_blank" rel="noreferrer">
+              Download Sample PDF
+            </a>
+            <a class="btn btn-secondary" href="#themes">
+              Browse 10 Themes
+            </a>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box"><div class="stat-v">10</div><div class="stat-l">Visual PDF Themes</div></div>
+            <div class="stat-box"><div class="stat-v">0 Deps</div><div class="stat-l">Python Stdlib Core</div></div>
+            <div class="stat-box"><div class="stat-v">3 Files</div><div class="stat-l">Add Any Platform</div></div>
+          </div>
+        </div>
+
+        <div class="hero-frame" onclick="openLightbox('./previews/style-h-page1.png', 'Style H (Default) — Page 1: Executive Visual Diagnosis')">
+          <img src="./previews/style-h-page1.png" alt="Social Media Audit Style H Neo-Brutalist 4-page PDF report cover preview" />
+          <span class="zoom-hint">CLICK TO ZOOM</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="themes">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Exhibition Gallery · Styles A through J</div>
+            <h2>10 Built-In Visual PDF Themes</h2>
+          </div>
+          <p class="sec-desc">Click any theme pill or thumbnail on the exhibition wall to inspect it live, or click the main print to zoom in full-screen.</p>
+        </div>
+
+        <div class="theme-pills" id="theme-pills" role="tablist" aria-label="PDF visual themes"></div>
+
+        <div class="stage-grid">
+          <div class="stage-canvas" id="stage-canvas">
+            <img id="stage-img" src="./previews/style-h.png" alt="Selected PDF theme preview" />
+            <span class="zoom-hint">CLICK TO ZOOM</span>
+          </div>
+          <div class="stage-info">
+            <span class="stage-badge" id="stage-badge">THEME H · DEFAULT</span>
+            <h3 id="stage-title">Neo-Brutalist Studio</h3>
+            <p id="stage-desc"></p>
+            <div class="cmd-box" id="stage-cmd"></div>
+            <ul class="feature-list">
+              <li><span class="dot"></span><span><strong>100% Vector SVG Charts:</strong> Readiness gauge, format mix vs benchmark, 200-view cold-start ceiling, 24h local clock vs peak window, language split, and ranking weights.</span></li>
+              <li><span class="dot"></span><span><strong>Exact 4-Page A4 Print Fit:</strong> Rendered via headless Chromium (Chrome, Brave, Edge) with automatic WeasyPrint fallback.</span></li>
+              <li><span class="dot"></span><span><strong>Platform-Agnostic Engine:</strong> Every future platform adapter inherits all 10 visual themes automatically.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-sheet" id="contact-sheet"></div>
+      </div>
+    </section>
+
+    <section class="block" id="walkthrough">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Full Deliverable · Click Any Page to Inspect</div>
+            <h2>4-Page Audit Architecture (Style H)</h2>
+          </div>
+          <p class="sec-desc">Every full account audit outputs a structured 4-page executive report—from visual data diagnosis to ready-to-paste posts and 14-day KPIs.</p>
+        </div>
+
+        <div class="pages-grid">
+          <div class="page-tile" onclick="openLightbox('./previews/style-h-page1.png', 'Page 01 — Executive Cover & 4 Diagnostic Exhibits')">
+            <img src="./previews/style-h-page1.png" alt="Page 1 Executive Cover and 4 Exhibits" />
+            <div class="pnum">PAGE 01</div>
+            <h4>Executive Visual Diagnosis</h4>
+            <p>0–100 Readiness Score, 4 KPI tiles, #1 blocker, and 4 vector SVG diagnostic exhibits.</p>
+          </div>
+          <div class="page-tile" onclick="openLightbox('./previews/style-h-page2.png', 'Page 02 — 10-Rule Code-Verified Compliance Matrix')">
+            <img src="./previews/style-h-page2.png" alt="Page 2 10-Rule Compliance Matrix" />
+            <div class="pnum">PAGE 02</div>
+            <h4>10-Rule Compliance Matrix</h4>
+            <p>Evidence-backed PASS/WARN/FAIL table mapped to real code + positive/negative ranking weights.</p>
+          </div>
+          <div class="page-tile" onclick="openLightbox('./previews/style-h-page3.png', 'Page 03 — Pre-Launch Surgery & Next 3 Original Posts')">
+            <img src="./previews/style-h-page3.png" alt="Page 3 Surgery and Next 3 Posts" />
+            <div class="pnum">PAGE 03</div>
+            <h4>Surgery &amp; Next 3 Posts</h4>
+            <p>10-minute cleanup checklist + 3 copy-pasteable original posts with media specs and self-replies.</p>
+          </div>
+          <div class="page-tile" onclick="openLightbox('./previews/style-h-page4.png', 'Page 04 — Mutual Blueprint, 14-Day OS & Re-Audit KPIs')">
+            <img src="./previews/style-h-page4.png" alt="Page 4 Mutuals and 14-Day Operating System" />
+            <div class="pnum">PAGE 04</div>
+            <h4>14-Day Growth System</h4>
+            <p>Peer discovery search query (4× mutual boost), 4-pillar cadence, and measurable re-audit KPIs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="rubric">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Verified Against github.com/xai-org/x-algorithm (Dec 2026)</div>
+            <h2>The 10 Code-Verified X Checks</h2>
+          </div>
+          <p class="sec-desc">Every threshold and multiplier in the flagship X adapter is verified directly against X's December 2026 production Rust &amp; Python source.</p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-item"><div class="rule-num">01</div><div><h4>Volume &amp; Author Diversity</h4><p><code>2,800</code> budget &rarr; <code>35</code> shown, <code>48h</code> TTL; 2nd unseen post in same pool keeps <code>62.5%</code>.</p></div></div>
+          <div class="rule-item"><div class="rule-num">02</div><div><h4>Reply-Guy &amp; LLM-Slop Risk</h4><p>OON replies dropped; in-network replies <code>75%</code>; <code>fast_reply_spam_post</code> &amp; <code>llm_slop_post</code> flagged 30 days.</p></div></div>
+          <div class="rule-item"><div class="rule-num">03</div><div><h4>Two-Stage Depth &amp; Bait Penalty</h4><p>Retrieval (Likes + Long Dwell) + Ranking (<code>CopyLink +20</code>, <code>Quote +7</code>, <code>ClickDwell +0.385/s</code> vs <code>Mute -58.8</code>); <code>PROMOTES_*</code> zeroes heads.</p></div></div>
+          <div class="rule-item"><div class="rule-num">04</div><div><h4>Stranger Proof &amp; Pinned Post</h4><p>Out-of-network keeps <code>75%</code> vs <code>100%</code> in-network; <code>FollowAuthor = +4.0</code>.</p></div></div>
+          <div class="rule-item"><div class="rule-num">05</div><div><h4>Mutual Network (4× Boost)</h4><p>July 2026 bidirectional boost gives mutual original posts <code>20.0</code> vs <code>5.0</code> predicted-reply weight.</p></div></div>
+          <div class="rule-item"><div class="rule-num">06</div><div><h4>2h Cold-Start &amp; Language Gate</h4><p><code>&le;50k</code> followers, <code>&le;2h</code>, <code>&lt;200</code> Home views lifted to Slot 15 via Thompson Sampling + <code>readable_by_viewer()</code>.</p></div></div>
+          <div class="rule-item"><div class="rule-num">07</div><div><h4>Quote, Media MD5 &amp; DPP Dedup</h4><p><code>ContentDedupUseMd5</code> keeps only <code>1</code> slot per viral quote or media hash; DPP (<code>0.65</code>) penalizes repetitive takes.</p></div></div>
+          <div class="rule-item"><div class="rule-num">08</div><div><h4>Off-Feed Engagement Pods</h4><p>Direct navigation from group chats explicitly has <em>"no ranking impact"</em> in X's scoring comments.</p></div></div>
+          <div class="rule-item"><div class="rule-num">09</div><div><h4>Idea Recycling Loop</h4><p>After 48h expiry, rewrite strong ideas with fresh hooks &amp; fresh media MD5 (avoiding <code>COPYPASTA_SPAM</code>).</p></div></div>
+          <div class="rule-item"><div class="rule-num">10</div><div><h4>Under the Hood Label Parser</h4><p>Parses <code>x-under-the-hood-*.json</code> (<code>SOFT_NSFW</code>, <code>SPAM_HIGH_RECALL</code>, <code>NSFW_HIGH_RECALL</code>, bad pin URLs).</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Extensible Multi-Platform Core</div>
+            <h2>Built for X Today — Ready for Every Platform</h2>
+          </div>
+          <p class="sec-desc">Platform rubrics and parsers live cleanly in <code>platforms/&lt;id&gt;/</code>. Add any new platform in 3 files without touching the 10-theme PDF engine.</p>
+        </div>
+
+        <div class="adapters-grid">
+          <div class="adapter-card live">
+            <span class="status-tag live">Live · Code-Verified</span>
+            <h3>X (Twitter) Adapter</h3>
+            <p>Full 10-rule rubric, automatic language-split &amp; bait/profanity scanner, Under the Hood JSON parser, and peak-clock analysis.</p>
+          </div>
+          <div class="adapter-card">
+            <span class="status-tag next">Pluggable Adapter</span>
+            <h3>YouTube &amp; Xiaohongshu</h3>
+            <p>Drop in <code>references/platforms/youtube/</code> or <code>xiaohongshu/</code> to audit CTR, AVD, CES scores, cover hooks, and initial traffic pools using all 10 PDF themes.</p>
+          </div>
+          <div class="adapter-card">
+            <span class="status-tag next">Pluggable Adapter</span>
+            <h3>TikTok, Instagram &amp; LinkedIn</h3>
+            <p>Unified JSON schema customizes reach ceilings, format charts, ranking weights, and community discovery queries per platform.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <span>109km · Open-Source Agent Skills (MIT License)</span>
+      <span><a href="/">← Back to 109km.github.io</a> · <a href="https://github.com/109km/social-media-audit" target="_blank" rel="noreferrer">github.com/109km/social-media-audit</a></span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="Full resolution preview" />
+      <div class="lightbox-bar">
+        <span id="lb-caption"></span>
+        <button class="lb-btn" type="button" onclick="closeLightbox()">CLOSE [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEMES = [
+      { code: "H", slug: "neo-brutalist", name: "Neo-Brutalist Studio", badge: "THEME H · DEFAULT", swatch: "#FFE500", img: "./previews/style-h.png", desc: "Off-white paper, electric yellow headers, cobalt KPI highlights, coral blocker callouts, crisp 2px jet-black borders, and solid offset shadows. Built to stop the scroll on X." },
+      { code: "E", slug: "aurora", name: "Neural Aurora Glass", badge: "THEME E · MODERN LIGHT", swatch: "#6366F1", img: "./previews/style-e.png", desc: "Luminous pearl canvas topped by an iridescent indigo-to-cyan aurora hero banner with frosted telemetry pills and soft rounded Bento exhibits." },
+      { code: "F", slug: "cyber-lime", name: "Cyber Lime Bento", badge: "THEME F · MODERN DARK", swatch: "#CCFF00", img: "./previews/style-f.png", desc: "Matte carbon dark (#090A0D) paired with surgical Acid Volt (#CCFF00) and hot coral data accents inside a tight Raycast-style Bento grid." },
+      { code: "G", slug: "solar-orange", name: "Solar Orange Hardware", badge: "THEME G · INDUSTRIAL", swatch: "#FF4D00", img: "./previews/style-g.png", desc: "Teenage Engineering & Dieter Rams industrial aesthetic: cool studio-gray paper, stark matte-black hardware module headers, and International Signal Orange." },
+      { code: "I", slug: "ultraviolet", name: "Midnight Ultraviolet", badge: "THEME I · CREATIVE DARK", swatch: "#A855F7", img: "./previews/style-i.png", desc: "Deep velvety plum-obsidian dark deck with glowing ultraviolet-to-magenta gradients and translucent dark Bento cards." },
+      { code: "J", slug: "klein-swiss", name: "Monochrome + Klein Blue", badge: "THEME J · ULTRA-MINIMAL", swatch: "#0047FF", img: "./previews/style-j.png", desc: "Stark black-and-white Swiss architectural grid punctuated by a single surgical Klein Electric Blue (#0047FF) oversized readiness monolith." },
+      { code: "A", slug: "obsidian", name: "Obsidian Terminal", badge: "THEME A · TECH DOSSIER", swatch: "#22D3EE", img: "./previews/style-a.png", desc: "High-contrast obsidian dark intelligence dossier with electric cyan accents and laser-rose failure markers inspired by Linear and xAI." },
+      { code: "B", slug: "economist", name: "Economist Editorial", badge: "THEME B · EDITORIAL PRINT", swatch: "#D92D20", img: "./previews/style-b.png", desc: "Warm archival ivory paper, iconic Vermilion Red masthead ribbon, classic serif display typography, and high-prestige print contrast." },
+      { code: "C", slug: "cobalt", name: "Cobalt Swiss Poster", badge: "THEME C · AGENCY BOLD", swatch: "#1D4ED8", img: "./previews/style-c.png", desc: "Saturated Royal Cobalt geometric cover banner with amber badge highlights and vivid coral data accents on crisp pure white." },
+      { code: "D", slug: "forest", name: "Forest & Champagne", badge: "THEME D · PRIVATE ADVISORY", swatch: "#0B3B2E", img: "./previews/style-d.png", desc: "Deep Pine Forest Green headers trimmed in Champagne Gold on alabaster stock—calm, bespoke executive advisory prestige." }
+    ];
+
+    const pillsEl = document.getElementById("theme-pills");
+    const wallEl = document.getElementById("contact-sheet");
+    const imgEl = document.getElementById("stage-img");
+    const stageCanvas = document.getElementById("stage-canvas");
+    const badgeEl = document.getElementById("stage-badge");
+    const titleEl = document.getElementById("stage-title");
+    const descEl = document.getElementById("stage-desc");
+    const cmdEl = document.getElementById("stage-cmd");
+    let currentTheme = THEMES[0];
+
+    function selectTheme(slug) {
+      currentTheme = THEMES.find(x => x.slug === slug) || THEMES[0];
+      imgEl.src = currentTheme.img;
+      imgEl.alt = currentTheme.name + " PDF preview";
+      badgeEl.textContent = currentTheme.badge;
+      titleEl.textContent = currentTheme.name;
+      descEl.textContent = currentTheme.desc;
+      cmdEl.innerHTML = 'python3 scripts/generate_audit_pdf.py \\<br/>&nbsp;&nbsp;--input audit_payload.json \\<br/>&nbsp;&nbsp;--output report.pdf \\<br/>&nbsp;&nbsp;--theme <span class="hl">' + currentTheme.slug + '</span>';
+      document.querySelectorAll(".theme-pill, .thumb-card").forEach(el => {
+        const active = el.dataset.slug === currentTheme.slug;
+        el.classList.toggle("active", active);
+        if (el.getAttribute("role") === "tab") el.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    stageCanvas.addEventListener("click", () => {
+      openLightbox(currentTheme.img, currentTheme.badge + " — " + currentTheme.name);
+    });
+
+    THEMES.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-pill";
+      btn.dataset.slug = t.slug;
+      btn.setAttribute("role", "tab");
+      btn.innerHTML = '<span class="swatch" style="background:' + t.swatch + '"></span>' + t.code + " · " + t.name;
+      btn.addEventListener("click", () => selectTheme(t.slug));
+      pillsEl.appendChild(btn);
+
+      const th = document.createElement("button");
+      th.type = "button";
+      th.className = "thumb-card";
+      th.dataset.slug = t.slug;
+      th.innerHTML = '<img src="' + t.img + '" alt="' + t.name + '" loading="lazy" /><div class="thumb-lbl">' + t.code + ' · ' + t.name + '</div>';
+      th.addEventListener("click", () => selectTheme(t.slug));
+      wallEl.appendChild(th);
+    });
+    selectTheme("neo-brutalist");
+
+    const copyBtn = document.getElementById("copy-btn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent.trim());
+        copyBtn.textContent = "COPIED!";
+        setTimeout(() => copyBtn.textContent = "COPY", 1800);
+      } catch (_) {}
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-caption");
+    function openLightbox(src, caption) {
+      lbImg.src = src;
+      lbCap.textContent = caption;
+      lb.classList.add("open");
+    }
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>

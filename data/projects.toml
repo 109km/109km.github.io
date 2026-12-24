@@ -16,6 +16,20 @@ meta = "AI Experiment · YouTube Growth OS · Local Python Studio"
 cta = "Open OutlierOS"
 
 [[items]]
+title = "Social Media Audit Skill"
+url = "/social-media-audit/"
+external = false
+featured = false
+category = "skill"
+categoryLabel = "Skills"
+year = "2026"
+image = "/images/projects/social-media-audit.jpg"
+alt = "Social Media Audit open-source agent skill showcasing Neo-Brutalist and multi-theme 4-page PDF reports"
+summary = "Extensible multi-platform Agent Skill that audits social accounts against real ranking mechanics (starting with X's Dec 2026 open-source algorithm) and generates 4-page vector PDF reports in 10 visual themes."
+meta = "Agent Skill · X Algorithm (Dec 2026) · 10-Theme PDF Engine"
+cta = "Open exhibition"
+
+[[items]]
 title = "Meowkugyo ASMR · 猫猫木鱼伴睡版"
 url = "https://109km.github.io/2026-DEC-AI-CODING/cat-mokugyo-asmr/"
 external = true
