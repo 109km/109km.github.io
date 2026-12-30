@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>128GB Strix Halo vs. Mac Studio Speed &amp; KV-Cache Simulator — OutlierOS Ep 07</title>
+  <meta name="description" content="Simulate real-world decode tok/s, 600-token refactor ETA, 32K-128K KV-cache memory usage, Q8/Q4 KV quantization, and live token-streaming speed between $2,000 128GB AMD Strix Halo and $3,900 Mac Studio M4 Max." />
+  <link rel="icon" type="image/jpeg" href="../assets/outlieros_avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #13161d;
+      --panel-2: #191d27;
+      --border: rgba(241, 239, 233, 0.12);
+      --ink: #f1efe9;
+      --dim: rgba(241, 239, 233, 0.66);
+      --accent: #ff6b3d;
+      --cyan: #6ec2ff;
+      --green: #4ee09e;
+      --amber: #ffaa44;
+      --red: #ff5454;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(110, 194, 255, 0.10), transparent 38%),
+        radial-gradient(circle at 16% 10%, rgba(255, 170, 68, 0.10), transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .nav-links { display: flex; gap: 18px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--dim); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(28px, 4.3vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 12px; }
+    .sub { color: var(--dim); max-width: 760px; font-size: 16px; margin-bottom: 26px; }
+
+    .controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 22px;
+    }
+    .ctrl label {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--dim);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    .ctrl label strong { color: var(--ink); font-size: 14px; }
+    select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 12.5px;
+      cursor: pointer; outline: none;
+    }
+    select:focus { border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .chip {
+      font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 6px 10px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--dim); cursor: pointer; transition: 0.15s;
+    }
+    .chip:hover, .chip.active { border-color: var(--accent); color: var(--ink); background: rgba(255, 107, 61, 0.16); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      position: relative; overflow: hidden;
+    }
+    .card.halo { border-top: 3px solid var(--amber); }
+    .card.studio { border-top: 3px solid var(--cyan); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .card-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .card-sub { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); margin-top: 3px; }
+    .price-pill {
+      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px; white-space: nowrap;
+    }
+    .halo .price-pill { background: rgba(255, 170, 68, 0.14); color: var(--amber); border: 1px solid rgba(255, 170, 68, 0.35); }
+    .studio .price-pill { background: rgba(110, 194, 255, 0.14); color: var(--cyan); border: 1px solid rgba(110, 194, 255, 0.35); }
+
+    .big-speed { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .big-speed .num { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .halo .big-speed .num { color: var(--amber); }
+    .studio .big-speed .num { color: var(--cyan); }
+    .big-speed .unit { font-family: "JetBrains Mono", monospace; font-size: 16px; color: var(--dim); }
+    .feel-badge {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 6px; margin-bottom: 16px;
+    }
+    .feel-slow { background: rgba(255, 84, 84, 0.15); color: var(--red); border: 1px solid rgba(255, 84, 84, 0.35); }
+    .feel-good { background: rgba(78, 224, 158, 0.14); color: var(--green); border: 1px solid rgba(78, 224, 158, 0.35); }
+    .feel-warn { background: rgba(255, 170, 68, 0.14); color: var(--amber); border: 1px solid rgba(255, 170, 68, 0.35); }
+
+    .kv-meter { margin: 14px 0 18px; }
+    .kv-row { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+    .bar-bg { height: 14px; border-radius: 8px; background: rgba(241, 239, 233, 0.08); overflow: hidden; display: flex; position: relative; }
+    .bar-wt { background: #8c96a8; height: 100%; transition: width 0.25s; }
+    .bar-kv { background: var(--accent); height: 100%; transition: width 0.25s; }
+    .bar-kv.safe { background: var(--green); }
+    .bar-kv.danger { background: var(--red); }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .stat .k { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--dim); text-transform: uppercase; }
+    .stat .v { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; margin-top: 3px; }
+
+    .race-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 22px;
+    }
+    .race-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .btn {
+      font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700;
+      padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer;
+      background: var(--accent); color: #0b0c10; transition: transform 0.12s, opacity 0.12s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .term {
+      background: #08090d; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      font-family: "JetBrains Mono", monospace; font-size: 12.5px; min-height: 168px;
+      white-space: pre-wrap; color: var(--ink); line-height: 1.5; overflow: hidden;
+    }
+    .term-head { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+    .verdict {
+      background: linear-gradient(135deg, rgba(255, 107, 61, 0.10), rgba(110, 194, 255, 0.08));
+      border: 1px solid rgba(255, 107, 61, 0.30); border-radius: 16px; padding: 22px;
+    }
+    .verdict h2 { font-size: 20px; margin-bottom: 8px; }
+    .verdict p { color: var(--dim); font-size: 15px; }
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../">
+        <img src="../assets/outlieros_avatar.jpg" alt="OutlierOS" />
+        <span>OutlierOS</span>
+      </a>
+      <div class="nav-links">
+        <a href="../ep05/">Ep 05 Break-Even</a>
+        <a href="../ep06/">Ep 06 $1K Planner</a>
+        <a href="https://www.youtube.com/@OutlierOS" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </nav>
+
+    <div class="eyebrow">OUTLIEROS · EPISODE 07 INTERACTIVE LAB</div>
+    <h1>128GB Strix Halo vs. Mac Studio Speed &amp; KV-Cache Simulator</h1>
+    <p class="sub">
+      Test your exact model size, context window, and KV-cache quantization on both 128GB unified-memory workstations—and race their real-time token speeds side-by-side before spending $2,000 or $3,900.
+    </p>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label><span>Model Architecture</span><strong id="modelMeta">42.5 GB active</strong></label>
+        <select id="modelSelect">
+          <option value="dense70">Llama 3.3 70B Dense (Q4 · 42.5 GB)</option>
+          <option value="moe100">100B+ Frontier MoE (Q4 · 68 GB / 11 GB active)</option>
+          <option value="moe235">235B-A22B Deep MoE (Q3 · 90 GB / 16 GB active)</option>
+          <option value="moe30">Qwen3 30B-A3B MoE (Q4 · 18.5 GB / 2.2 GB active)</option>
+          <option value="dense32">Dense 32B Coding (Q4 · 20.0 GB)</option>
+        </select>
+      </div>
+
+      <div class="ctrl">
+        <label><span>Context Window</span><strong id="ctxVal">32K tokens</strong></label>
+        <input id="ctxSlider" type="range" min="4" max="128" step="4" value="32" />
+        <div class="chips" id="ctxChips">
+          <button class="chip" data-ctx="4">4K</button>
+          <button class="chip" data-ctx="16">16K</button>
+          <button class="chip active" data-ctx="32">32K</button>
+          <button class="chip" data-ctx="64">64K</button>
+          <button class="chip" data-ctx="128">128K</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label><span>KV-Cache Precision</span><strong id="kvVal">FP16 (1.0×)</strong></label>
+        <div class="chips" id="kvChips">
+          <button class="chip active" data-kv="1.0">FP16</button>
+          <button class="chip" data-kv="0.5">Q8_0 (2× smaller)</button>
+          <button class="chip" data-kv="0.28">Q4_0 (3.5× smaller)</button>
+        </div>
+        <div style="margin-top:12px;">
+          <label style="margin-bottom:6px;"><span>Strix Halo OS Cap</span><strong id="osVal">96 GB VGM</strong></label>
+          <div class="chips" id="osChips">
+            <button class="chip active" data-cap="96">Windows (96 GB VGM)</button>
+            <button class="chip" data-cap="110">Linux GTT (110 GB)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card halo">
+        <div class="card-head">
+          <div>
+            <div class="card-title">AMD Strix Halo · 128 GB</div>
+            <div class="card-sub">256-bit Bus · 256 GB/s peak (~212 GB/s eff.)</div>
+          </div>
+          <div class="price-pill">~$2,000</div>
+        </div>
+        <div class="big-speed"><span class="num" id="haloTps">4.0</span><span class="unit">tok/s</span></div>
+        <div class="feel-badge feel-slow" id="haloFeel">SLOWER THAN READING SPEED</div>
+
+        <div class="kv-meter">
+          <div class="kv-row"><span>Memory Used (Weights + KV + 6 GB OS)</span><strong id="haloMemTxt">59.0 / 96 GB</strong></div>
+          <div class="bar-bg">
+            <div class="bar-wt" id="haloWtBar" style="width:44%"></div>
+            <div class="bar-kv" id="haloKvBar" style="width:18%"></div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">600-Token Refactor</div><div class="v" id="haloEta">2m 30s</div></div>
+          <div class="stat"><div class="k">Context Prefill (TTFT)</div><div class="v" id="haloTtft">4m 16s</div></div>
+          <div class="stat"><div class="k">KV Cache Footprint</div><div class="v" id="haloKvGb">10.5 GB</div></div>
+          <div class="stat"><div class="k">Memory Status</div><div class="v" id="haloStatus">FITS</div></div>
+        </div>
+      </div>
+
+      <div class="card studio">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Mac Studio M4 Max · 128 GB</div>
+            <div class="card-sub">512-bit Bus · 546 GB/s peak (~445 GB/s eff.)</div>
+          </div>
+          <div class="price-pill">~$3,900</div>
+        </div>
+        <div class="big-speed"><span class="num" id="studioTps">8.4</span><span class="unit">tok/s</span></div>
+        <div class="feel-badge feel-good" id="studioFeel">SMOOTH READING SPEED</div>
+
+        <div class="kv-meter">
+          <div class="kv-row"><span>Memory Used (Weights + KV + 6 GB OS)</span><strong id="studioMemTxt">59.0 / 110 GB</strong></div>
+          <div class="bar-bg">
+            <div class="bar-wt" id="studioWtBar" style="width:39%"></div>
+            <div class="bar-kv safe" id="studioKvBar" style="width:15%"></div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">600-Token Refactor</div><div class="v" id="studioEta">1m 11s</div></div>
+          <div class="stat"><div class="k">Context Prefill (TTFT)</div><div class="v" id="studioTtft">2m 03s</div></div>
+          <div class="stat"><div class="k">KV Cache Footprint</div><div class="v" id="studioKvGb">10.5 GB</div></div>
+          <div class="stat"><div class="k">Memory Status</div><div class="v" id="studioStatus">FITS</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="race-box">
+      <div class="race-top">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">FEEL THE REAL-TIME DIFFERENCE</div>
+          <div style="font-weight:700;font-size:17px;">Live Side-by-Side Token Streaming Race</div>
+        </div>
+        <button class="btn" id="raceBtn">▶ Start Live Race</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="term">
+          <div class="term-head"><span style="color:var(--amber);font-weight:700;">STRIX HALO</span><span id="raceHaloStat">0 tok</span></div>
+          <div id="raceHaloOut">Click "Start Live Race" to feel the real-time decode speed gap at your selected model + context window.</div>
+        </div>
+        <div class="term">
+          <div class="term-head"><span style="color:var(--cyan);font-weight:700;">MAC STUDIO M4 MAX</span><span id="raceStudioStat">0 tok</span></div>
+          <div id="raceStudioOut">Click "Start Live Race" to feel the real-time decode speed gap at your selected model + context window.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <h2 id="verdictTitle">Verdict for This Workload</h2>
+      <p id="verdictBody"></p>
+    </div>
+
+    <footer>
+      <span>OutlierOS Ep 07 · Free, zero-login client-side calculator</span>
+      <span><a href="../ep05/">Ep 05: $599 vs $2K vs $4K Break-Even →</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const MODELS = {
+      dense70: { name: 'Llama 3.3 70B Dense', totalGb: 42.5, activeGb: 42.5, kvMbPer1k: 320, haloPrefill: 125, studioPrefill: 260 },
+      moe100:  { name: '100B+ Frontier MoE',  totalGb: 68.0, activeGb: 11.0, kvMbPer1k: 160, haloPrefill: 260, studioPrefill: 520 },
+      moe235:  { name: '235B-A22B Deep MoE',  totalGb: 90.0, activeGb: 16.0, kvMbPer1k: 140, haloPrefill: 190, studioPrefill: 380 },
+      moe30:   { name: 'Qwen3 30B-A3B MoE',   totalGb: 18.5, activeGb: 2.2,  kvMbPer1k: 96,  haloPrefill: 480, studioPrefill: 920 },
+      dense32: { name: 'Dense 32B Coding',    totalGb: 20.0, activeGb: 20.0, kvMbPer1k: 256, haloPrefill: 240, studioPrefill: 490 },
+    };
+
+    const SAMPLE = (
+      "async function benchmarkPool(tasks, limit = 8) {\n" +
+      "  const out = [];\n" +
+      "  const running = new Set();\n" +
+      "  for (const job of tasks) {\n" +
+      "    const p = runWithRetry(job, 3).then(r => out.push(r));\n" +
+      "    running.add(p);\n" +
+      "    p.finally(() => running.delete(p));\n" +
+      "    if (running.size >= limit) await Promise.race(running);\n" +
+      "  }\n" +
+      "  await Promise.all(running);\n" +
+      "  return { count: out.length, status: 'ok' };\n" +
+      "}"
+    ).split(/(?=\s)|(?<=\n)/);
+
+    let state = { model: 'dense70', ctxK: 32, kvMult: 1.0, haloCap: 96 };
+    let raceTimer = null;
+
+    function fmtTime(sec) {
+      if (!isFinite(sec)) return 'OOM';
+      if (sec < 60) return `${Math.round(sec)}s`;
+      const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+      return `${m}m ${String(s).padStart(2, '0')}s`;
+    }
+
+    function feelMeta(tps, fits) {
+      if (!fits) return ['EXCEEDS GPU MEMORY CAP (OOM)', 'feel-slow'];
+      if (tps < 6.5) return ['SLOWER THAN READING SPEED (<6.5 tok/s)', 'feel-slow'];
+      if (tps < 14) return ['SMOOTH READING SPEED (7–14 tok/s)', 'feel-warn'];
+      return ['INSTANT INTERACTIVE FEEL (15+ tok/s)', 'feel-good'];
+    }
+
+    function compute() {
+      const m = MODELS[state.model];
+      const kvGb = (state.ctxK * m.kvMbPer1k * state.kvMult) / 1024;
+      const totalMem = m.totalGb + kvGb + 6.0;
+      const haloFits = totalMem <= state.haloCap;
+      const studioFits = totalMem <= 110;
+
+      // Active decode reads active model weights + active KV cache
+      const effReadGb = m.activeGb + kvGb;
+      const haloTps = haloFits ? (212 / effReadGb) : 0;
+      const studioTps = studioFits ? (445 / effReadGb) : 0;
+
+      const haloTtft = (state.ctxK * 1000) / m.haloPrefill;
+      const studioTtft = (state.ctxK * 1000) / m.studioPrefill;
+
+      document.getElementById('modelMeta').textContent = `${m.totalGb} GB total · ${m.activeGb} GB active`;
+      document.getElementById('ctxVal').textContent = `${state.ctxK}K tokens`;
+      document.getElementById('kvVal').textContent = state.kvMult === 1 ? 'FP16 (1.0×)' : (state.kvMult === 0.5 ? 'Q8_0 (0.5×)' : 'Q4_0 (0.28×)');
+      document.getElementById('osVal').textContent = `${state.haloCap} GB cap`;
+
+      document.getElementById('haloTps').textContent = haloFits ? haloTps.toFixed(1) : 'OOM';
+      document.getElementById('studioTps').textContent = studioFits ? studioTps.toFixed(1) : 'OOM';
+
+      const [hf, hfc] = feelMeta(haloTps, haloFits);
+      const [sf, sfc] = feelMeta(studioTps, studioFits);
+      const hEl = document.getElementById('haloFeel');
+      hEl.textContent = hf; hEl.className = `feel-badge ${hfc}`;
+      const sEl = document.getElementById('studioFeel');
+      sEl.textContent = sf; sEl.className = `feel-badge ${sfc}`;
+
+      document.getElementById('haloMemTxt').textContent = `${totalMem.toFixed(1)} / ${state.haloCap} GB`;
+      document.getElementById('studioMemTxt').textContent = `${totalMem.toFixed(1)} / 110 GB`;
+
+      document.getElementById('haloWtBar').style.width = `${Math.min(100, (m.totalGb / state.haloCap) * 100)}%`;
+      const hKvBar = document.getElementById('haloKvBar');
+      hKvBar.style.width = `${Math.min(100, ((kvGb + 6) / state.haloCap) * 100)}%`;
+      hKvBar.className = `bar-kv ${!haloFits || totalMem > state.haloCap * 0.90 ? 'danger' : (state.kvMult < 1 ? 'safe' : '')}`;
+
+      document.getElementById('studioWtBar').style.width = `${Math.min(100, (m.totalGb / 110) * 100)}%`;
+      const sKvBar = document.getElementById('studioKvBar');
+      sKvBar.style.width = `${Math.min(100, ((kvGb + 6) / 110) * 100)}%`;
+      sKvBar.className = `bar-kv ${!studioFits ? 'danger' : 'safe'}`;
+
+      document.getElementById('haloEta').textContent = haloFits ? fmtTime(600 / haloTps) : 'OOM';
+      document.getElementById('studioEta').textContent = studioFits ? fmtTime(600 / studioTps) : 'OOM';
+      document.getElementById('haloTtft').textContent = fmtTime(haloTtft);
+      document.getElementById('studioTtft').textContent = fmtTime(studioTtft);
+      document.getElementById('haloKvGb').textContent = `${kvGb.toFixed(1)} GB`;
+      document.getElementById('studioKvGb').textContent = `${kvGb.toFixed(1)} GB`;
+
+      const hStat = document.getElementById('haloStatus');
+      hStat.textContent = !haloFits ? 'CLIFF / OOM' : (totalMem > state.haloCap * 0.88 ? 'NEAR CLIFF' : 'FITS');
+      hStat.style.color = !haloFits ? 'var(--red)' : (totalMem > state.haloCap * 0.88 ? 'var(--amber)' : 'var(--green)');
+
+      const sStat = document.getElementById('studioStatus');
+      sStat.textContent = !studioFits ? 'CLIFF / OOM' : 'FITS';
+      sStat.style.color = !studioFits ? 'var(--red)' : 'var(--green)';
+
+      const vTitle = document.getElementById('verdictTitle');
+      const vBody = document.getElementById('verdictBody');
+      if (!haloFits && studioFits) {
+        vTitle.textContent = 'Strix Halo Hits Its Memory Cap — Switch to Q8 KV Cache or Linux GTT';
+        vBody.textContent = `At ${state.ctxK}K context (${totalMem.toFixed(1)} GB total), Windows Strix Halo's 96 GB VGM ceiling overflows while Mac Studio still fits at 110 GB wired. Toggle Q8_0 KV quantization above to cut KV RAM in half and recover headroom.`;
+      } else if (haloTps < 6.5 && studioTps >= 6.5) {
+        vTitle.textContent = 'Mac Studio Wins Usability — Crosses the Reading-Speed Threshold';
+        vBody.textContent = `On ${m.name} at ${state.ctxK}K context, Strix Halo drops to ${haloTps.toFixed(1)} tok/s (a ${fmtTime(600 / haloTps)} wait for 600 tokens) while Mac Studio holds ${studioTps.toFixed(1)} tok/s (${fmtTime(600 / studioTps)}). If you run this interactively every day, the $1,900 upgrade pays off in sanity and silence.`;
+      } else if (haloTps >= 14) {
+        vTitle.textContent = 'Strix Halo Wins on Value — Keep $1,900 for Frontier Cloud APIs';
+        vBody.textContent = `Both boxes fly past comfortable reading speed (${haloTps.toFixed(1)} vs ${studioTps.toFixed(1)} tok/s). Saving $1,900 with Strix Halo buys ~8 years of a $20/mo frontier Cloud plan (or 9.5 months of $200/mo API coding) right alongside your 128 GB local box.`;
+      } else {
+        vTitle.textContent = 'Close Call — Weigh $1,900 Cash vs. Silent MLX & 2× Faster Prefill';
+        vBody.textContent = `Strix Halo delivers ${haloTps.toFixed(1)} tok/s vs Mac Studio's ${studioTps.toFixed(1)} tok/s, with Mac Studio cutting ${state.ctxK}K prompt prefill from ${fmtTime(haloTtft)} down to ${fmtTime(studioTtft)}.`;
+      }
+      return { haloTps, studioTps, haloFits, studioFits };
+    }
+
+    function startRace() {
+      if (raceTimer) clearInterval(raceTimer);
+      const { haloTps, studioTps, haloFits, studioFits } = compute();
+      const t0 = performance.now();
+      document.getElementById('raceBtn').textContent = '↻ Restart Live Race';
+      raceTimer = setInterval(() => {
+        const dt = (performance.now() - t0) / 1000;
+        const hN = haloFits ? Math.min(SAMPLE.length, Math.floor(dt * haloTps)) : 0;
+        const sN = studioFits ? Math.min(SAMPLE.length, Math.floor(dt * studioTps)) : 0;
+        document.getElementById('raceHaloOut').textContent = haloFits ? SAMPLE.slice(0, hN).join('') + (hN < SAMPLE.length ? '▌' : '\n// DONE') : 'ERROR: Exceeded GPU VGM memory ceiling — enable Q8_0 KV cache.';
+        document.getElementById('raceStudioOut').textContent = studioFits ? SAMPLE.slice(0, sN).join('') + (sN < SAMPLE.length ? '▌' : '\n// DONE') : 'ERROR: Exceeded 110 GB wired memory ceiling.';
+        document.getElementById('raceHaloStat').textContent = haloFits ? `${hN} / ${SAMPLE.length} tok (${haloTps.toFixed(1)} tok/s)` : 'OOM';
+        document.getElementById('raceStudioStat').textContent = studioFits ? `${sN} / ${SAMPLE.length} tok (${studioTps.toFixed(1)} tok/s)` : 'OOM';
+        if ((hN >= SAMPLE.length || !haloFits) && (sN >= SAMPLE.length || !studioFits)) {
+          clearInterval(raceTimer); raceTimer = null;
+        }
+      }, 45);
+    }
+
+    document.getElementById('modelSelect').addEventListener('change', (e) => { state.model = e.target.value; compute(); });
+    document.getElementById('ctxSlider').addEventListener('input', (e) => {
+      state.ctxK = Number(e.target.value);
+      document.querySelectorAll('#ctxChips .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.ctx) === state.ctxK));
+      compute();
+    });
+    document.querySelectorAll('#ctxChips .chip').forEach(b => b.addEventListener('click', () => {
+      state.ctxK = Number(b.dataset.ctx);
+      document.getElementById('ctxSlider').value = state.ctxK;
+      document.querySelectorAll('#ctxChips .chip').forEach(x => x.classList.toggle('active', x === b));
+      compute();
+    }));
+    document.querySelectorAll('#kvChips .chip').forEach(b => b.addEventListener('click', () => {
+      state.kvMult = Number(b.dataset.kv);
+      document.querySelectorAll('#kvChips .chip').forEach(x => x.classList.toggle('active', x === b));
+      compute();
+    }));
+    document.querySelectorAll('#osChips .chip').forEach(b => b.addEventListener('click', () => {
+      state.haloCap = Number(b.dataset.cap);
+      document.querySelectorAll('#osChips .chip').forEach(x => x.classList.toggle('active', x === b));
+      compute();
+    }));
+    document.getElementById('raceBtn').addEventListener('click', startRace);
+    compute();
+  </script>
+</body>
+</html>
